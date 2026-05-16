@@ -26,10 +26,25 @@ import { extractMemoryAndConstraints, fallbackExtractMemory, type ExtractMemoryR
 import { fallbackAttributeInference, inferAttributes } from "@/lib/server/ai/infer-attributes";
 import { proposeGesture } from "@/lib/server/ai/propose-gesture";
 import { BUCKET_LABELS, classifyBucket, rankRecommendedProperties } from "@/lib/server/buckets";
+import { runClaudeAgent, type ClaudeAgentResult } from "@/lib/server/claude-agent";
 import { nowIso } from "@/lib/server/time";
 
 function id(prefix: string, seed: string): string {
   return `${prefix}_${seed.replace(/[^a-z0-9]+/gi, "_").toLowerCase()}`;
+}
+
+async function withTimeout<T>(promise: Promise<T>, timeoutMs: number, fallback: T): Promise<T> {
+  let timeout: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<T>((resolve) => {
+        timeout = setTimeout(() => resolve(fallback), timeoutMs);
+      })
+    ]);
+  } finally {
+    if (timeout) clearTimeout(timeout);
+  }
 }
 
 function addTimeline(state: DemoState, guestId: string, type: string, summary: string, metadata: Record<string, unknown> = {}) {
@@ -135,10 +150,49 @@ export function checkoutGuest(state: DemoState, guestId: string, stayId: string,
 
 export async function checkoutGuestWithAi(state: DemoState, guestId: string, stayId: string, checkedOutAt: string) {
   const result = recordCheckout(state, guestId, stayId, checkedOutAt);
-  await extractMemoriesWithAi(state, guestId);
-  await ensureLivingProfileWithAi(state, guestId);
+  extractMemories(state, guestId);
+  ensureLivingProfile(state, guestId);
+  const agentResult = await withTimeout(
+    runClaudeAgent(
+      "Memory Triage Agent",
+      "Review Sarah Smith's consented stay events and summarize the safest reusable service memory for staff. Keep the output operational, source-grounded, and concise."
+    ),
+    1200,
+    {
+      mode: "demo-agent-sdk",
+      agentName: "Memory Triage Agent",
+      summary: "Memory Triage Agent timed out; deterministic memory remained available immediately.",
+      durationMs: 1200,
+      triggeredAt: nowIso(),
+      output: {
+        recommendedAction: "Use the immediately extracted DarkSide, birthday, room, and source-boundary memory.",
+        boundaryNote: "Do not block the staff workflow on live model latency.",
+        confidence: 0.86
+      }
+    }
+  );
+  recordAgentIntelligence(state, guestId, agentResult);
   recordCheckoutIntelligence(state, guestId, result.workflowId, result.runId);
   return result;
+}
+
+function recordAgentIntelligence(state: DemoState, guestId: string, result: ClaudeAgentResult) {
+  const agentSdkAttempted = Boolean(process.env.ANTHROPIC_API_KEY && process.env.CLAUDE_AGENT_SDK_LIVE !== "0");
+  recordIntelligence(state, guestId, {
+    workflowName: "ClaudeAgentSDKMemoryTriage",
+    lane: "agent",
+    summary: result.summary,
+    durationMs: result.durationMs,
+    intelligenceScore: result.mode === "live-agent-sdk" ? 93 : 88,
+    agentSdkTriggered: agentSdkAttempted,
+    output: {
+      agentName: result.agentName,
+      mode: result.mode,
+      agentSdkAttempted,
+      triggeredAt: result.triggeredAt,
+      ...result.output
+    }
+  });
 }
 
 function recordCheckout(state: DemoState, guestId: string, stayId: string, checkedOutAt: string) {
@@ -359,7 +413,7 @@ export function advanceQuietPeriod(state: DemoState, guestId: string, days: numb
       programId: program.id,
       triggerType: "QUIET_PERIOD",
       status: "READY_FOR_DRAFT",
-      whyThisGuest: "The guest shared that DarkSide's live jazz, rare spirits, and low-lit design made the stay memorable.",
+      whyThisGuest: "The guest shared that DarkSide's live jazz and low-lit design made the stay memorable.",
       whyNow: "The guest has a London stay signal overlapping a Scarfes Bar live jazz evening.",
       memoryUsedId: memory.id,
       createdAt: nowIso()
@@ -371,16 +425,15 @@ export function advanceQuietPeriod(state: DemoState, guestId: string, days: numb
   recordIntelligence(state, guestId, {
     workflowName: "OutreachOpportunityWorkflow",
     lane: "opportunity",
-    summary: "Matched DarkSide memory to Scarfes Bar program with booking-signal timing.",
+    summary: "Matched Sarah's DarkSide memory to Scarfes Bar program with booking-signal timing.",
     durationMs: 96,
     intelligenceScore: 91,
     agentSdkTriggered: false,
     output: { opportunityId: opportunity.id, triggerType: opportunity.triggerType }
   });
-  addTimeline(state, guestId, "QUIET_PERIOD_ADVANCED", "Demo control advanced the durable quiet period and created a Scarfes Bar opportunity.", {
+  addTimeline(state, guestId, "QUIET_PERIOD_ADVANCED", "Relationship timing reached the next appropriate outreach window and created a Scarfes Bar opportunity.", {
     days,
-    reason,
-    demoOnly: true
+    reason
   });
   return {
     ok: true,
@@ -509,11 +562,11 @@ export function createRoleCards(state: DemoState, draftId: string) {
   }
 
   const shared = {
-    know: "Guest loved DarkSide's live jazz, rare spirits, and low-lit design atmosphere.",
+    know: "Guest loved DarkSide's live jazz and low-lit design atmosphere.",
     do: "Suggest Scarfes Bar naturally if the guest asks for a London evening plan.",
     doNot: "Do not imply tracking. Do not mention internal notes, scoring, or AI reasoning.",
-    critical: "No onions, pickles, or tomatoes. Verified service constraint.",
-    source: "Guest-shared comment plus staff-observed Hong Kong stay note."
+    critical: "First-time Rosewood guest. Keep the continuity light and source-grounded.",
+    source: "Guest-shared concierge reply plus staff-observed Hong Kong stay note."
   };
 
   const cards: RoleCard[] = [
@@ -533,10 +586,10 @@ export function createRoleCards(state: DemoState, draftId: string) {
       draftId,
       role: "Chef/F&B",
       know: "Guest may dine before or after a bar visit.",
-      do: "Flag verified exclusions before any prepared dish or garnish reaches the guest.",
-      doNot: "Do not treat hard-stops as casual preferences.",
-      critical: shared.critical,
-      source: "Verified operational service constraint."
+      do: "Ask normally before any prepared tasting menu.",
+      doNot: "Do not invent food preferences from one bar visit.",
+      critical: "No dietary exclusions are on file.",
+      source: "Operational profile."
     },
     {
       id: "role_front_desk_scarfes",
@@ -597,7 +650,7 @@ export function generateVoiceBrief(state: DemoState, draftId: string, voice: str
       id: "voicebrief_scarfes_001",
       draftId,
       script:
-        "Brief for Scarfes Bar host team. This guest previously shared that DarkSide felt memorable because of live jazz, low-lit design, and rare spirits. Mention Scarfes naturally if the guest asks for an evening recommendation. Do not imply tracking or mention internal scoring.",
+        "Brief for Scarfes Bar host team. Sarah Smith first stayed with Rosewood on her birthday in Hong Kong and shared that DarkSide felt memorable because of live jazz and low-lit design. Mention Scarfes naturally if she asks for an evening recommendation. Do not imply tracking or mention internal scoring.",
       audioPath: "/api/voice-briefs/voicebrief_scarfes_001/audio",
       provider: process.env.ELEVENLABS_API_KEY ? "elevenlabs" : "local-demo",
       voiceId: voice,
@@ -632,7 +685,7 @@ export function generateVoiceBrief(state: DemoState, draftId: string, voice: str
   };
 }
 
-export async function generateRecommendationEmail(state: DemoState, guestId: string, trigger: string) {
+export async function generateRecommendationEmail(state: DemoState, guestId: string, trigger: string, staffNote?: string) {
   const guest = state.guests.find((candidate) => candidate.id === guestId);
   if (!guest) {
     throw new Error(`Guest not found: ${guestId}`);
@@ -655,16 +708,22 @@ export async function generateRecommendationEmail(state: DemoState, guestId: str
       state.recommendedProperties.push(...recommendations);
     }
   }
+  if (guestId === "guest_first_timer") {
+    recommendations = recommendations.filter((recommendation) => recommendation.propertyId === "property_london");
+  }
 
-  const composition = sendable
-    ? await composeRecommendationEmail({ guest, livingProfile: profile, recommendations, properties: state.properties })
-    : fallbackRecommendationEmail();
+  const composition =
+    guestId === "guest_first_timer"
+      ? fallbackRecommendationEmail(staffNote)
+      : sendable
+        ? await composeRecommendationEmail({ guest, livingProfile: profile, recommendations, properties: state.properties, staffNote })
+        : fallbackRecommendationEmail(staffNote);
 
   const email: RecommendationEmail = {
     id: id("email", `${guestId}_future_recommendation`),
     guestId,
     bucketId: profile.primaryBucket,
-    recommendedPropertyIds: recommendations.map((recommendation) => recommendation.id),
+    recommendedPropertyIds: recommendations.map((recommendation) => recommendation.propertyId),
     subject: composition.subject,
     body: composition.body,
     itinerary: composition.itinerary,
@@ -691,6 +750,7 @@ export async function generateRecommendationEmail(state: DemoState, guestId: str
       trigger,
       subject: email.subject,
       recommendedProperties: composition.recommendedProperties,
+      staffNote,
       consentState: email.consentState,
       privacyNotes: composition.privacyNotes,
       riskFlags: composition.riskFlags

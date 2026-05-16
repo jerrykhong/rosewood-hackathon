@@ -11,7 +11,11 @@ export default defineConfig({
   webServer: {
     command: "npm run dev -- -p 3010 -H 127.0.0.1",
     url: "http://127.0.0.1:3010",
-    reuseExistingServer: false
+    reuseExistingServer: false,
+    env: {
+      ...process.env,
+      ANTHROPIC_API_KEY: ""
+    }
   },
   projects: [
     {

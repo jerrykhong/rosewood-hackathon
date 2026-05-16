@@ -3,82 +3,90 @@ import type { DesignGuestOverlay } from "@/components/memory-console/types";
 export const DESIGN_OVERLAYS: Record<string, DesignGuestOverlay> = {
   guest_first_timer: {
     initials: "SS",
-    city: "Copenhagen",
-    archetype: "First-time visitor",
+    city: "Manhattan",
+    archetype: "First-time Rosewood guest",
     bucket: {
-      id: "B01",
-      label: "Young Power Couple",
-      primaryScore: 52,
-      secondary: { id: "B05", label: "Culinary Collector", score: 38 }
+      id: "B10",
+      label: "Next-Gen Inheritor",
+      primaryScore: 91,
+      secondary: { id: "B01", label: "Young Power Couple", score: 74 }
     },
     stay: {
-      property: "Rosewood London",
-      suite: "Executive King 18",
-      checkedOut: "24 hours ago",
-      purpose: "First London weekend"
+      property: "Rosewood Hong Kong",
+      suite: "Room 4101 · Harbour Suite",
+      checkedOut: "checking out today",
+      purpose: "Birthday stay"
     },
     attributes: {
-      income: "High",
+      income: "Ultra",
       stage: "Young pro",
-      party: "Solo",
-      motive: "Culture exploration",
-      home: "Secondary city",
-      pace: "Slow forming"
+      party: "Two adults",
+      motive: "Status + culture",
+      home: "Major metro",
+      pace: "Fast curated"
     },
     signature: {
       label: "Signature signal",
-      title: "One cultural thread, lightly held: the V&A.",
-      source: "Concierge question · staff-recorded"
+      title: "DarkSide — a table, live jazz, and a room with atmosphere.",
+      source: "Guest-shared pre-arrival reply"
     },
     constraint: {
-      label: "Profile still forming",
-      title: "Do not over-personalize. First stay, four light signals only.",
-      source: "Policy threshold · low confidence"
+      label: "First-timer threshold",
+      title: "Birthday recognition must be discreet. No public surprise, no over-familiarity.",
+      source: "Discretion policy · manager-visible"
     },
     events: [
-      { domain: "Pre-arrival", text: "Booked through an OTA. No prior Rosewood history.", sensitivity: "operational", when: "3d" },
-      { domain: "Arrival", text: "Polite arrival. Asked only for the nearest bookshop.", sensitivity: "operational", when: "2d" },
-      { domain: "F&B", text: "Single conservative dinner; no wine conversation.", sensitivity: "personalized", when: "1d" },
-      { domain: "Concierge", text: "Asked one question: best quiet hour for the V&A.", sensitivity: "personalized", when: "23h" }
+      { domain: "Pre-arrival", text: "First Rosewood booking: Hong Kong, harbour suite, five nights.", sensitivity: "operational", when: "5d" },
+      { domain: "Occasion", text: "May 16 birthday noted; discreet recognition only.", sensitivity: "personalized", when: "5d" },
+      { domain: "Pre-arrival", text: "Manhattan address, Amex Centurion, two adults.", sensitivity: "operational", when: "5d" },
+      { domain: "Concierge", text: "Guest replied: “A table at DarkSide. And we love jazz.”", sensitivity: "personalized", when: "48h" },
+      { domain: "Arrival", text: "Private transfer; quiet arrival, minimal conversation.", sensitivity: "operational", when: "2d" },
+      { domain: "Touchpad", text: "Viewed DarkSide and live music calendar.", sensitivity: "personalized", when: "2d" },
+      { domain: "In-room", text: "Low warm lighting scene saved.", sensitivity: "personalized", when: "1d" },
+      { domain: "F&B", text: "DarkSide table held through the first jazz set.", sensitivity: "personalized", when: "1d" },
+      { domain: "Concierge", text: "Asked whether London has a similarly atmospheric Rosewood bar.", sensitivity: "personalized", when: "23h" },
+      { domain: "Movement", text: "Late return after midnight.", sensitivity: "sensitive", when: "last night", redacted: true },
+      { domain: "Cross-property", text: "London dates overlap a Scarfes jazz residency.", sensitivity: "personalized", when: "now" }
     ],
     rejectedInferences: [
-      "Income from booking platform.",
-      "Marital status from solo travel.",
-      "Origin from name pattern."
+      "Relationship status from two-adult travel.",
+      "Net worth from card and suite tier.",
+      "Late-night routine from key-card movement.",
+      "Origin or nationality from name pattern."
     ],
     memories: [
-      { text: "Quiet observer. Reads in public spaces.", source: "Lobby host observation", confidence: 0.62 },
-      { text: "Single cultural signal — the V&A, preferably quiet.", source: "Concierge question", confidence: 0.52 }
+      { text: "Guest values live jazz, low-lit design, and atmospheric hotel bars.", source: "Guest Shared", confidence: 0.94 },
+      { text: "Guest responds to minimalist craft and rooms with a strong design point of view.", source: "Staff Observed", confidence: 0.87 }
     ],
     opportunity: {
       property: "Rosewood London",
-      moment: "A note before next London",
-      why: "The profile is thin by design. The only safe thread is one guest-asked cultural signal: a quiet V&A hour.",
-      reason: "Guest-shared question; low-confidence reactivation."
+      moment: "Scarfes Bar — Friday after dark",
+      why: "Sarah's birthday stay created a warm, consented reason to remember the first visit. The reusable thread remains DarkSide and live jazz.",
+      reason: "Guest-shared occasion and guest-shared bar signal."
     },
     draft: {
-      subject: "When London brings you back",
-      body: "Sarah — if London brings you back, we would be glad to keep a quiet room at Rosewood London and point you toward a calmer hour at the V&A. Nothing more is assumed. We simply kept the thread you asked us for.",
-      tone: "Plain, light",
+      subject: "A note before London — Scarfes after dark",
+      body: "Sarah — it was a pleasure to welcome you at Rosewood Hong Kong. If London is still ahead, Scarfes Bar has a live jazz evening that may feel close to the DarkSide atmosphere you told us you enjoyed. We would be glad to hold a quiet table, only if it suits.",
+      tone: "Warm, restrained",
       channel: "Email",
-      privacyVerdict: "PASS",
-      privacyNotes: "Uses one guest-asked signal. Avoids demographic or booking-channel inference."
+      privacyVerdict: "PASS_WITH_NOTES",
+      privacyNotes: "Uses guest-shared concierge reply and approved cross-property program data. Avoids card, suite, and movement signals."
     },
     roleCards: [
-      { role: "Concierge", know: "First stay. Only one cultural signal is safe: the V&A.", do: "Offer a quiet museum hour if asked.", doNot: "Do not build a full itinerary from one question.", critical: "Keep language light; no presumption of return.", source: "Concierge question, 23h ago." },
-      { role: "Host", know: "Quiet observer; reads in public spaces.", do: "Offer a calm seat if she returns early.", doNot: "Do not say we profiled her.", critical: "First-timer threshold: no rich familiarity.", source: "Lobby observation." },
-      { role: "Front Desk", know: "OTA first-time guest; no Rosewood history.", do: "Greet plainly and confirm preferences only when offered.", doNot: "Do not imply cross-property memory.", critical: "No assumptions from booking channel.", source: "Booking record." },
-      { role: "Chef / F&B", know: "Dinner signal is weak.", do: "Keep recommendations conservative unless she asks.", doNot: "Do not infer culinary preference.", critical: "Allergens — none on file. Ask normally.", source: "Single dinner record." },
-      { role: "Manager", know: "This is the reactivation wedge: sparse, source-grounded, restrained.", do: "Clear only the V&A note.", doNot: "Do not enrich with inferred identity.", critical: "If she responds, let the next stay teach us more.", source: "Discretion: PASS." }
+      { role: "Concierge", know: "First Rosewood stay, birthday stay. Safe thread: DarkSide and live jazz, guest-shared.", do: "Offer Scarfes naturally if London comes up.", doNot: "Do not imply tracking or mention internal scoring.", critical: "Keep it first-timer light.", source: "Guest reply, 48h pre-arrival." },
+      { role: "Host (London)", know: "Scarfes may feel familiar because of the Hong Kong jazz signal.", do: "Welcome by name and keep the table quiet.", doNot: "Do not say “we noticed” or “the system saw.”", critical: "No sensitive movement details.", source: "Cross-property approved memory." },
+      { role: "Chef / F&B", know: "No dietary exclusions are on file.", do: "Ask normally before any prepared tasting menu.", doNot: "Do not invent preferences from one bar visit.", critical: "No allergy assumption.", source: "Operational profile." },
+      { role: "Front Desk", know: "First-time Rosewood guest; birthday is today.", do: "Wish her happy birthday only if the moment is private.", doNot: "Do not overstate familiarity.", critical: "No public surprise.", source: "Guest profile + approved memory." },
+      { role: "Manager", know: "This is the demo wedge: first-timer memory that becomes staff action.", do: "Approve only source-grounded language.", doNot: "Do not approve copy that uses card, suite, or movement signals.", critical: "Staff approval before guest-facing copy.", source: "Discretion: PASS_WITH_NOTES." }
     ],
     voice: {
-      script: "First-time guest, two nights, very light signal — just one, the V&A. Light reactivation, no presumption. Keep it plain, source-grounded, and let the next stay teach us more.",
-      duration: "0:17"
+      script: "Quick brief on Sarah Smith. First-time Rosewood guest, birthday stay in Hong Kong. Keep recognition discreet. The only future thread is what she shared: DarkSide, jazz, atmosphere. Do not mention card, suite tier, or late movement.",
+      duration: "0:24"
     },
     email: {
-      subject: "When London brings you back",
-      body: "Sarah — if London brings you back, we would be glad to keep a quiet room at Rosewood London and point you toward a calmer hour at the V&A. Nothing more is assumed. We simply kept the thread you asked us for.",
-      itinerary: ["A quiet V&A hour, only if useful", "A room held softly at Rosewood London", "A short note from the concierge, not a full program"],
+      subject: "Your next Rosewood moment: London awaits",
+      body: "Sarah — it was a pleasure to welcome you at Rosewood Hong Kong for your birthday stay. If London is on your calendar, we sketched a quiet three days around the live music and atmosphere you told us you enjoyed at DarkSide. Scarfes Bar has a jazz evening that may feel familiar, and Rosewood London would be glad to hold the thread lightly.",
+      itinerary: ["Day 1 — Arrive at Rosewood London and keep the evening unhurried", "Day 2 — A short design-gallery route, then Scarfes Bar live jazz", "Day 3 — A slow Rosewood London morning with concierge-held options only if useful"],
       property: "Rosewood London"
     }
   },
@@ -94,7 +102,7 @@ export const DESIGN_OVERLAYS: Record<string, DesignGuestOverlay> = {
     },
     stay: {
       property: "Rosewood Hong Kong",
-      suite: "Harbour Suite 41",
+      suite: "Room 4101 · Harbour Suite",
       checkedOut: "2 days ago",
       purpose: "Anniversary stay"
     },

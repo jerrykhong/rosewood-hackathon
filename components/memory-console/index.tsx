@@ -26,7 +26,7 @@ import { useDemoFlow } from "@/components/memory-console/use-demo-flow";
 import type { BusyState, DesignStage, FlowActionId } from "@/components/memory-console/types";
 import type { DemoState, GuestBundle } from "@/lib/shared/types";
 
-const LIVE_GUEST_ID = "guest_jazz_design";
+const LIVE_GUEST_ID = "guest_first_timer";
 const DEFAULT_GUEST_ID = "guest_first_timer";
 
 export function MemoryConsole({
@@ -63,7 +63,7 @@ export function MemoryConsole({
   const approved = isLive ? isApprovedForStage(stage, liveParts.latestDraft) : ["approved", "dispatched"].includes(stage);
   const dispatched = isLive ? isDispatchedForStage(stage, liveParts.latestDispatch) : stage === "dispatched";
   const hasVoice = isLive ? hasVoiceForStage(stage, liveParts.latestVoice) : ["voiced", "approved", "dispatched"].includes(stage);
-  const canDraft = isLive ? !!liveParts.latestOpportunity && stage === "opportunity" : ["memory", "opportunity"].includes(stage);
+  const canDraft = isLive ? ["memory", "opportunity"].includes(stage) : ["memory", "opportunity"].includes(stage);
   const emailOpen = isLive ? liveEmailOpen : demoFlow.emailOpen;
 
   const stages = useMemo<Record<string, DesignStage>>(() => {
@@ -117,18 +117,37 @@ export function MemoryConsole({
         () =>
           fetch(`/api/guests/${selectedId}/workflow/advance-quiet-period`, {
             method: "POST",
-            body: JSON.stringify({ days: 45, reason: "demo_fast_forward" })
+            body: JSON.stringify({ days: 45, reason: "relationship_moment_ready" })
           }),
         refresh,
         setLiveBusy,
         setError
       );
     } else if (actionId === "draft") {
-      if (!liveParts.latestOpportunity) return;
+      let opportunityId = liveParts.latestOpportunity?.id;
+      if (!opportunityId) {
+        setLiveBusy({ label: "advance", copy: "Preparing the front-desk handoff..." });
+        setError(null);
+        try {
+          const response = await fetch(`/api/guests/${selectedId}/workflow/advance-quiet-period`, {
+            method: "POST",
+            body: JSON.stringify({ days: 45, reason: "relationship_moment_ready" })
+          });
+          const payload = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string; opportunityId?: string };
+          if (!response.ok || payload.ok === false || !payload.opportunityId) {
+            throw new Error(payload.error ?? "Opportunity preparation failed");
+          }
+          opportunityId = payload.opportunityId;
+        } catch (caught) {
+          setError(caught instanceof Error ? caught.message : "Opportunity preparation failed");
+          setLiveBusy(null);
+          return;
+        }
+      }
       await run(
         "draft",
         () =>
-          fetch(`/api/opportunities/${liveParts.latestOpportunity?.id}/draft`, {
+          fetch(`/api/opportunities/${opportunityId}/draft`, {
             method: "POST",
             body: JSON.stringify({ tone: "warm_concise", channel: "email" })
           }),

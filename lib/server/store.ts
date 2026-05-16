@@ -58,7 +58,11 @@ export function mutateStateAsync<T>(mutator: (state: DemoState) => Promise<T> | 
 function normalizeState(state: DemoState): DemoState {
   if (
     !state.guests?.some((guest) => guest.id === "guest_first_timer") ||
-    state.guests.find((guest) => guest.id === "guest_first_timer")?.displayName !== "Sarah Smith"
+    state.guests.find((guest) => guest.id === "guest_first_timer")?.displayName !== "Sarah Smith" ||
+    state.heroGuestId !== "guest_first_timer" ||
+    !state.stays?.some((stay) => stay.id === "stay_sarah_hk_2026_05" && stay.purpose === "Birthday stay") ||
+    !state.stayEvents?.some((event) => event.id === "event_prearrival_birthday") ||
+    !state.stayEvents?.some((event) => event.id === "event_arrival_language" && event.payload?.roomNumber === "4101")
   ) {
     return resetState();
   }

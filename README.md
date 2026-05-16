@@ -54,11 +54,14 @@ The app runs in demo mode without live API keys.
 DATABASE_URL="file:./dev.db"
 TEMPORAL_ADDRESS="localhost:7233"
 ANTHROPIC_API_KEY=""
+ANTHROPIC_MODEL="claude-haiku-4-5-20251001"
+CLAUDE_AGENT_MODEL="haiku"
+CLAUDE_AGENT_SDK_LIVE="1"
 ELEVENLABS_API_KEY=""
 ELEVENLABS_VOICE_ID=""
 ```
 
-`ANTHROPIC_API_KEY` enables live structured AI calls. Without it, the app uses deterministic fallback responses. ElevenLabs integration is optional; the current voice path can fall back to generated demo audio.
+`ANTHROPIC_API_KEY` enables live structured AI calls. `ANTHROPIC_MODEL` defaults to the fastest Haiku path for the demo. The checkout/open-file path also records a bounded Claude Agent SDK memory triage signal using `CLAUDE_AGENT_MODEL=haiku`; set `CLAUDE_AGENT_SDK_LIVE="0"` to force deterministic agent output. Without a key, the app uses deterministic fallback responses. ElevenLabs integration is optional; the current voice path can fall back to generated demo audio.
 
 ## Temporal
 

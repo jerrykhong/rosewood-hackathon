@@ -19,32 +19,41 @@ export async function composeRecommendationEmail(input: {
   livingProfile?: LivingProfile;
   recommendations: RecommendedProperty[];
   properties: Property[];
+  staffNote?: string;
 }) {
   return callStructured(
     RecommendationEmailSchema,
     [
       "Compose a restrained Rosewood concierge email for a future 3-6 month recommendation.",
-      "Recommend 1-2 Rosewood properties and include a 3-5 day sample itinerary.",
+      "Recommend only the Rosewood properties supplied in the recommendations payload and include a 3-5 day sample itinerary.",
+      "For Sarah Smith, focus only on Rosewood London. Do not mention Paris, Hotel de Crillon, or any extension city.",
+      input.staffNote ? `Apply this staff memory note in the guest-facing recommendation without quoting it mechanically: ${input.staffNote}` : "",
       "Do not mention buckets, internal scores, sensitive events, or tracking.",
       JSON.stringify(input, null, 2)
-    ].join("\n\n"),
-    fallbackRecommendationEmail(),
+    ]
+      .filter(Boolean)
+      .join("\n\n"),
+    fallbackRecommendationEmail(input.staffNote),
     { seamName: "composeRecommendationEmail", maxTokens: 1800 }
   );
 }
 
-export function fallbackRecommendationEmail(): RecommendationEmailResult {
+export function fallbackRecommendationEmail(staffNote?: string): RecommendationEmailResult {
+  const note = staffNote?.trim();
+  const memorySentence = note ? ` For this next invitation, our team would also keep in mind: ${note}` : "";
   return {
-    subject: "A London stay shaped around jazz, design, and a little discovery",
+    subject: "Your next Rosewood moment: London awaits",
     body:
-      "Dear Ms. Marquez, if London is on your calendar this season, Rosewood London can shape a few evenings around the live music and considered design you told our Hong Kong team you enjoyed at DarkSide. We would be pleased to arrange Scarfes Bar and a short cultural itinerary at your pace.",
-    recommendedProperties: ["Rosewood London", "Hotel de Crillon, A Rosewood Hotel"],
+      `Dear Ms. Smith, it was a pleasure to welcome you for your birthday stay at Rosewood Hong Kong. If London is on your calendar this season, Rosewood London can shape a few evenings around the live music and considered design you told our Hong Kong team you enjoyed at DarkSide.${memorySentence} We would be pleased to arrange Scarfes Bar and a short cultural itinerary at your pace.`,
+    recommendedProperties: ["Rosewood London"],
     itinerary: [
       "Day 1: Arrive at Rosewood London, settle in, and keep the evening open for a relaxed Scarfes Bar reservation.",
-      "Day 2: Private design-gallery route, followed by a low-key cocktail table timed to live jazz.",
-      "Day 3: Optional Paris extension planning through Hotel de Crillon for art, fashion, and craft access."
+      note
+        ? `Day 2: Shape the day around the staff memory note: ${note}`
+        : "Day 2: Private design-gallery route, followed by a low-key cocktail table timed to live jazz.",
+      "Day 3: Keep the morning unhurried at Rosewood London, with concierge-held options only if useful."
     ],
-    memoryUsed: "Guest-shared DarkSide affinity for live jazz, low-lit design, and rare spirits.",
+    memoryUsed: note ? `Guest-shared DarkSide affinity plus staff memory note: ${note}` : "Guest-shared DarkSide affinity for live jazz and low-lit design.",
     privacyNotes: "Uses guest-shared and cross-property consented signals only; no sensitive movement or sensor data.",
     riskFlags: ["Keep optional; do not imply the hotel tracked behavior between properties."]
   };

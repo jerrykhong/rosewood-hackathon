@@ -20,11 +20,6 @@ export function Header({
           <div className="brand-title">Memory Console</div>
         </div>
       </div>
-      <div className="brand-tagline">
-        <em>OPERA</em> keeps the books.
-        <br />
-        We keep <em>the relationship.</em>
-      </div>
       <div className="brand-controls">
         <span className={`ai-pill ${aiMode === "live" ? "live" : "demo"}`}>
           <span className="ai-dot" /> {aiMode === "live" ? "Claude on duty" : "Stand-in mode"}

@@ -125,7 +125,7 @@ export function buildDesignGuest(state: DemoState, guestId: string): DesignGuest
     summary: bundle.guest.summary
   };
 
-  if (guestId !== "guest_jazz_design") {
+  if (guestId !== "guest_first_timer") {
     return base;
   }
 
@@ -210,8 +210,8 @@ export function formatStatus(value: string) {
 }
 
 export function busyCopy(label: string) {
-  if (label === "checkout") return "Extracting relationship memory...";
-  if (label === "draft") return "Composing source-grounded outreach...";
+  if (label === "checkout") return "Opening the guest file...";
+  if (label === "draft") return "Preparing the front-desk handoff...";
   if (label === "block") return "Running discretion check...";
   if (label === "voice") return "Drafting staff brief script...";
   if (label === "email") return "Composing 3-6 month recommendation email...";

@@ -1,21 +1,16 @@
 import { randomBytes } from "node:crypto";
-import type { BucketScore, DemoState, LivingProfileAttributes, Memory, StayEvent } from "@/lib/shared/types";
+import type { DemoState, LivingProfileAttributes, StayEvent } from "@/lib/shared/types";
 import { BUCKET_LABELS, classifyBucket, rankRecommendedProperties } from "@/lib/server/buckets";
 import { fixedIso } from "@/lib/server/time";
 
 const heroAttributes: LivingProfileAttributes = {
   incomeTier: "ultra",
   lifeStage: "young_professional",
-  travelParty: "solo",
-  tripMotivation: "culture_exploration",
-  homeBase: "international_nonwestern",
+  travelParty: "couple",
+  tripMotivation: "status_scene",
+  homeBase: "major_metro",
   tripPace: "fast_curated"
 };
-
-const firstTimerTopBuckets: BucketScore[] = [
-  { bucketId: "B01", label: BUCKET_LABELS.B01, score: 52 },
-  { bucketId: "B05", label: BUCKET_LABELS.B05, score: 38 }
-];
 
 export function createSeedState(): DemoState {
   const createdAt = fixedIso(9);
@@ -58,8 +53,8 @@ export function createSeedState(): DemoState {
   ];
 
   const recommendedProperties = rankRecommendedProperties({
-    guestId: "guest_jazz_design",
-    sourceStayId: "stay_hk_2026_05",
+    guestId: "guest_first_timer",
+    sourceStayId: "stay_sarah_hk_2026_05",
     bucketId: heroBucket.bucketId,
     justStayedPropertyId: "property_hong_kong",
     properties
@@ -67,15 +62,15 @@ export function createSeedState(): DemoState {
 
   return {
     aiMode: process.env.ANTHROPIC_API_KEY ? "live" : "demo",
-    heroGuestId: "guest_jazz_design",
+    heroGuestId: "guest_first_timer",
     guests: [
       {
         id: "guest_first_timer",
         displayName: "Sarah Smith",
-        segment: "First-time visitor",
-        homeMarket: "Copenhagen",
+        segment: "First-time Rosewood guest",
+        homeMarket: "Manhattan",
         guestToken: randomGuestToken(),
-        summary: "First-time London guest with a sparse, naturally captured profile and one safe cultural signal.",
+        summary: "First-time Rosewood Hong Kong guest celebrating a birthday, with consented signals around DarkSide, jazz, design, and London.",
         createdAt,
         updatedAt: createdAt
       },
@@ -163,64 +158,64 @@ export function createSeedState(): DemoState {
     properties,
     stays: [
       {
-        id: "stay_first_london",
+        id: "stay_sarah_hk_2026_05",
         guestId: "guest_first_timer",
-        propertyId: "property_london",
-        arrivalDate: "2026-05-13",
-        departureDate: "2026-05-15",
-        purpose: "First London weekend",
-        status: "CHECKED_OUT"
-      },
-      {
-        id: "stay_hk_2026_05",
-        guestId: "guest_jazz_design",
         propertyId: "property_hong_kong",
-        arrivalDate: "2026-05-12",
-        departureDate: "2026-05-15",
-        purpose: "Design research and private collector meetings",
+        arrivalDate: "2026-05-11",
+        departureDate: "2026-05-16",
+        purpose: "Birthday stay",
         status: "IN_HOUSE"
       },
       {
-        id: "stay_london_signal_2026_06",
-        guestId: "guest_jazz_design",
+        id: "stay_sarah_london_signal_2026_08",
+        guestId: "guest_first_timer",
         propertyId: "property_london",
-        arrivalDate: "2026-06-27",
-        departureDate: "2026-06-30",
-        purpose: "London design week visit",
+        arrivalDate: "2026-08-14",
+        departureDate: "2026-08-17",
+        purpose: "London return signal",
         status: "BOOKED"
       }
     ],
     stayNotes: [
       {
-        id: "note_darkside_guest_shared",
-        stayId: "stay_hk_2026_05",
+        id: "note_birthday_guest_shared",
+        stayId: "stay_sarah_hk_2026_05",
         sourceType: "GUEST_SHARED",
-        authorRole: "DarkSide host",
-        body: "Guest said DarkSide felt memorable because the live jazz, low-lit room, and rare spirits program matched the kind of hotel bar she seeks out when traveling.",
+        authorRole: "Front Desk",
+        body: "Guest profile notes May 16 birthday. Use only discreet recognition; no public surprise.",
+        sensitivity: "LOW",
+        createdAt
+      },
+      {
+        id: "note_darkside_guest_shared",
+        stayId: "stay_sarah_hk_2026_05",
+        sourceType: "GUEST_SHARED",
+        authorRole: "Concierge",
+        body: "Guest replied to pre-arrival concierge note: \"A table at DarkSide. And we love jazz.\"",
         sensitivity: "LOW",
         createdAt
       },
       {
         id: "note_darkside_staff_observed",
-        stayId: "stay_hk_2026_05",
+        stayId: "stay_sarah_hk_2026_05",
         sourceType: "STAFF_OBSERVED",
-        authorRole: "Guest relations",
-        body: "Guest admired the minimalist Japanese carpentry detail in the lobby and asked whether the bar team could recommend similarly atmospheric rooms in London.",
+        authorRole: "DarkSide host",
+        body: "Guest enjoyed the low-lit room and asked whether Rosewood London has a bar with a similar jazz atmosphere.",
         sensitivity: "LOW",
         createdAt
       },
       {
         id: "note_dietary_hard_stop",
-        stayId: "stay_hk_2026_05",
+        stayId: "stay_sarah_hk_2026_05",
         sourceType: "OPERATIONAL",
         authorRole: "F&B manager",
-        body: "Verified critical exclusion: no onions, pickles, or tomatoes in prepared dishes. Treat as a service constraint, not a casual preference.",
+        body: "No dietary exclusions on file. Ask normally before any prepared tasting menu.",
         sensitivity: "MEDIUM",
         createdAt
       }
     ],
-    stayEvents: [...firstTimerStayEvents(createdAt), ...heroStayEvents(createdAt)],
-    memories: firstTimerMemories(createdAt),
+    stayEvents: heroStayEvents(createdAt),
+    memories: [],
     serviceConstraints: [],
     consentSettings: [
       {
@@ -262,33 +257,18 @@ export function createSeedState(): DemoState {
     ],
     livingProfiles: [
       {
-        id: "living_profile_guest_jazz_design",
-        guestId: "guest_jazz_design",
+        id: "living_profile_guest_first_timer",
+        guestId: "guest_first_timer",
         ...heroAttributes,
         primaryBucket: heroBucket.bucketId,
         primaryBucketLabel: BUCKET_LABELS[heroBucket.bucketId],
         topBucketScores: heroTopBuckets,
         sourceEventIds: [
+          "event_prearrival_birthday",
           "event_darkside_guest_comment",
           "event_concierge_london_signal",
           "event_cross_property_london_booking"
         ],
-        createdAt,
-        updatedAt: createdAt
-      },
-      {
-        id: "living_profile_guest_first_timer",
-        guestId: "guest_first_timer",
-        incomeTier: "high",
-        lifeStage: "young_professional",
-        travelParty: "solo",
-        tripMotivation: "culture_exploration",
-        homeBase: "secondary_city",
-        tripPace: "slow_immersive",
-        primaryBucket: "B01",
-        primaryBucketLabel: BUCKET_LABELS.B01,
-        topBucketScores: firstTimerTopBuckets,
-        sourceEventIds: ["event_first_timer_v_and_a", "event_first_timer_lobby_reading"],
         createdAt,
         updatedAt: createdAt
       }
@@ -312,96 +292,33 @@ function randomGuestToken(): string {
   return randomBytes(12).toString("hex");
 }
 
-function firstTimerMemories(createdAt: string): Memory[] {
-  return [
-    {
-      id: "memory_first_timer_quiet_reader",
-      guestId: "guest_first_timer",
-      sourceEventId: "event_first_timer_lobby_reading",
-      sourceType: "STAFF_OBSERVED",
-      category: "pace",
-      summary: "Quiet observer. Reads in public spaces.",
-      confidence: 0.62,
-      usefulnessScore: 0.45,
-      sensitivity: "LOW",
-      approvedForReuse: true,
-      createdAt
-    },
-    {
-      id: "memory_first_timer_v_and_a",
-      guestId: "guest_first_timer",
-      sourceEventId: "event_first_timer_v_and_a",
-      sourceType: "GUEST_SHARED",
-      category: "culture",
-      summary: "Single cultural signal — V&A, preferably quiet.",
-      confidence: 0.52,
-      usefulnessScore: 0.5,
-      sensitivity: "LOW",
-      approvedForReuse: true,
-      createdAt
-    }
-  ];
-}
-
-function firstTimerStayEvents(createdAt: string): StayEvent[] {
-  return [
-    stayEventForGuest("event_first_timer_ota", "guest_first_timer", "stay_first_london", "PRE_ARRIVAL", "OTA_BOOKING", "operational", "required", {
-      bookingChannel: "online_travel_agency",
-      priorRosewoodHistory: false,
-      roomTier: "executive king"
-    }),
-    stayEventForGuest("event_first_timer_arrival", "guest_first_timer", "stay_first_london", "ARRIVAL", "FRONT_DESK", "operational", "default_on", {
-      arrivalMode: "taxi",
-      request: "nearest bookshop",
-      interactionStyle: "polite and brief"
-    }),
-    stayEventForGuest(
-      "event_first_timer_conservative_dinner",
-      "guest_first_timer",
-      "stay_first_london",
-      "FOOD_AND_BEVERAGE",
-      "FNB_SERVICE",
-      "personalized",
-      "default_on",
-      {
-        selection: "single conservative dinner",
-        wineConversation: false
-      }
-    ),
-    stayEventForGuest("event_first_timer_v_and_a", "guest_first_timer", "stay_first_london", "CONCIERGE", "STAFF_NOTE", "personalized", "default_on", {
-      request: "best quiet hour for the V&A",
-      acceptedRecommendation: "weekday morning"
-    }),
-    stayEventForGuest(
-      "event_first_timer_lobby_reading",
-      "guest_first_timer",
-      "stay_first_london",
-      "PROPERTY_MOVEMENT",
-      "STAFF_OBSERVATION",
-      "personalized",
-      "default_on",
-      {
-        observation: "read in lobby for one hour",
-        policy: "do not infer purpose or occupation"
-      }
-    )
-  ].map((event) => ({ ...event, createdAt }));
-}
-
 function heroStayEvents(createdAt: string): StayEvent[] {
   return [
     stayEvent("event_prearrival_booking", "PRE_ARRIVAL", "CRM_BOOKING", "operational", "required", {
       bookingChannel: "private_travel_advisor",
-      roomTier: "harbor suite",
-      partyComposition: "solo",
-      purpose: "design research and private collector meetings"
+      roomTier: "Harbour Suite",
+      roomNumber: "4101",
+      floor: "41",
+      partyComposition: "two adults",
+      paymentSignal: "Amex Centurion",
+      homeMarket: "Manhattan",
+      priorRosewoodHistory: false,
+      purpose: "birthday stay"
+    }),
+    stayEvent("event_prearrival_birthday", "PRE_ARRIVAL", "CRM_PROFILE", "personalized", "default_on", {
+      occasion: "birthday",
+      date: "2026-05-16",
+      instruction: "discreet recognition only; no public surprise"
     }),
     stayEvent("event_prearrival_dietary", "PRE_ARRIVAL", "CRM_PROFILE", "operational", "required", {
-      dietary: ["no onions", "no pickles", "no tomatoes"],
-      verification: "staff confirmed"
+      dietary: [],
+      verification: "no exclusions on file"
     }),
     stayEvent("event_arrival_language", "ARRIVAL", "FRONT_DESK", "operational", "default_on", {
       arrivalMode: "chauffeured transfer",
+      roomNumber: "4101",
+      roomType: "Harbour Suite",
+      floor: "41",
       preferredLanguage: "English",
       welcomeAmenity: "sparkling water and design press"
     }),
@@ -419,16 +336,16 @@ function heroStayEvents(createdAt: string): StayEvent[] {
     }),
     stayEvent("event_darkside_guest_comment", "FOOD_AND_BEVERAGE", "GUEST_SHARED", "personalized", "default_on", {
       venue: "DarkSide",
-      quoteSummary: "live jazz, low-lit room, and rare spirits made the stay memorable"
+      quoteSummary: "A table at DarkSide. And we love jazz."
     }),
     stayEvent("event_darkside_spirits", "FOOD_AND_BEVERAGE", "POS_SERVICE", "personalized", "default_on", {
       venue: "DarkSide",
-      selection: "rare Japanese whisky flight",
+      selection: "Negroni and live jazz table",
       serviceNote: "asked about comparable atmospheric hotel bars in London"
     }),
     stayEvent("event_dish_modification", "FOOD_AND_BEVERAGE", "FNB_SERVICE", "operational", "required", {
-      modification: "removed onions, pickles, tomatoes",
-      severity: "critical"
+      modification: "none requested",
+      severity: "normal"
     }),
     stayEvent("event_spa_declined", "SPA_WELLNESS", "SPA_DESK", "personalized", "default_on", {
       requested: "short recovery treatment options",
@@ -453,7 +370,7 @@ function heroStayEvents(createdAt: string): StayEvent[] {
     }),
     stayEvent("event_cross_property_london_booking", "CROSS_PROPERTY", "ROSEWOOD_CRM", "personalized", "opt_in", {
       property: "Rosewood London",
-      dates: "2026-06-27 to 2026-06-30",
+      dates: "2026-08-14 to 2026-08-17",
       overlap: "Scarfes live jazz evening"
     }),
     stayEvent("event_social_guest_shared", "CROSS_PROPERTY", "GUEST_SHARED_SOCIAL", "personalized", "opt_in", {
@@ -461,7 +378,7 @@ function heroStayEvents(createdAt: string): StayEvent[] {
       city: "London"
     }),
     stayEvent("event_never_relationship_inference", "NEVER_CAPTURED_OR_SURFACED", "POLICY_FILTER", "never_surface", "opt_in_extra_gate", {
-      rejectedInference: "do not infer relationship status from solo travel"
+      rejectedInference: "do not infer relationship status from two-adult travel"
     })
   ].map((event) => ({ ...event, createdAt }));
 }
@@ -474,7 +391,7 @@ function stayEvent(
   consentClass: StayEvent["consentClass"],
   payload: Record<string, unknown>
 ): Omit<StayEvent, "createdAt"> {
-  return stayEventForGuest(id, "guest_jazz_design", "stay_hk_2026_05", domain, sourceType, sensitivityTag, consentClass, payload);
+  return stayEventForGuest(id, "guest_first_timer", "stay_sarah_hk_2026_05", domain, sourceType, sensitivityTag, consentClass, payload);
 }
 
 function stayEventForGuest(

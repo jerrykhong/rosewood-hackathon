@@ -4,11 +4,11 @@ export default function DemoPage() {
     "Use Sarah Smith as the emotional anchor: first booking, first signals, profile begins to form.",
     "Show the Living Profile substrate: six attributes, sensitivity tags, and the twelve signal domains.",
     "Move from profile to workflow: checkout starts the durable relationship, not the end of the stay.",
-    "Open the live Memory Console on Sarah Smith to prove restraint with sparse, source-grounded memory.",
-    "Click Open the file, skip the wait, compose, voice brief, clear, and hand to the team.",
-    "Switch to Elena Marquez for the live API path: checkout, opportunity, draft, voice, approval, dispatch.",
-    "Run the sensitive-source demo and show the visible refusal before any guest-facing copy.",
-    "End on the deck close: durable relationship, discretion engine, staff approval.",
+    "Open the hotel portal on Sarah Smith and keep her selected for the whole product demo.",
+    "Push Sarah's personal to-dos from the Front Desk to Restaurants / Bars, Spa, and Housekeeping.",
+    "Move to Booking / Sales for the 3-month outreach moment; it is separate from checkout.",
+    "Edit the personalization note and push the Sarah email for manager-visible review.",
+    "Use /console only if judges ask to inspect the engine, sources, role cards, or discretion trace.",
     "Final line: Rosewood has A Sense of Place; guests deserve A Sense of Being Known."
   ];
 
@@ -22,8 +22,7 @@ export default function DemoPage() {
           <div className="text-xs uppercase tracking-[0.18em] text-brass">Judge Runbook</div>
           <h1 className="mt-2 text-4xl font-semibold">Rosewood Living Profile demo</h1>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-linen/80">
-            Lead with the pitch deck, then prove it in the Memory Console. Keep Sarah as the story guest and Elena as
-            the live backend proof point.
+            Lead with the pitch deck, then prove the same Sarah Smith story in the live hotel portal. No guest switch.
           </p>
         </div>
 

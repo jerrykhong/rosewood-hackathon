@@ -29,7 +29,7 @@ export async function proposeGesture(input: { memory?: Memory; opportunity: Oppo
 
 export function fallbackGestureProposal(): GestureProposalResult {
   return {
-    whyThisGuest: "The guest shared that DarkSide's live jazz, rare spirits, and low-lit design made the stay memorable.",
+    whyThisGuest: "The guest shared that DarkSide's live jazz and low-lit atmosphere made the stay memorable.",
     whyNow: "The guest has a London stay signal overlapping a Scarfes Bar live jazz evening.",
     memoryUsed: "Guest-shared DarkSide atmosphere memory.",
     suggestedGesture: "Offer to arrange a Scarfes Bar evening if the guest wants a London bar recommendation.",

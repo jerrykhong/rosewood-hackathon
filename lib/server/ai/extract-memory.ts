@@ -43,7 +43,7 @@ export function fallbackExtractMemory(): ExtractMemoryResult {
     memories: [
       {
         category: "relationship_context",
-        summary: "Guest values live jazz, low-lit design, rare spirits, and atmospheric hotel bars.",
+        summary: "Guest values live jazz, low-lit design, and atmospheric hotel bars.",
         sourceType: "GUEST_SHARED",
         sourceEventId: "event_darkside_guest_comment",
         confidence: 0.94,
@@ -58,11 +58,7 @@ export function fallbackExtractMemory(): ExtractMemoryResult {
         sensitivity: "LOW"
       }
     ],
-    serviceConstraints: [
-      { label: "No onions", severity: "CRITICAL", source: "OPERATIONAL" },
-      { label: "No pickles", severity: "CRITICAL", source: "OPERATIONAL" },
-      { label: "No tomatoes", severity: "CRITICAL", source: "OPERATIONAL" }
-    ],
+    serviceConstraints: [],
     rejectedInferences: [
       "Do not infer relationship status from solo travel.",
       "Do not surface late-night key-card movement.",

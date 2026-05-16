@@ -21,19 +21,12 @@ export function FlowStrip({
     {
       label: "Read in",
       buttons: [
-        { id: "checkout", label: "Open the file", icon: "↺", primary: stage === "arrived", disabled: stage !== "arrived" },
-        {
-          id: "fast",
-          label: "Demo · skip the wait",
-          icon: "»",
-          primary: stage === "memory",
-          disabled: stage === "arrived" || stage === "dispatched"
-        },
+        { id: "checkout", label: "Open the file", icon: "↺", primary: stage === "arrived", disabled: !["arrived", "memory"].includes(stage) },
         {
           id: "draft",
-          label: "Compose a note",
+          label: "Prepare staff handoff",
           icon: "✎",
-          primary: stage === "opportunity",
+          primary: ["memory", "opportunity"].includes(stage),
           disabled: !canDraft
         }
       ]
@@ -67,7 +60,7 @@ export function FlowStrip({
     {
       label: "Discretion",
       buttons: [
-        { id: "block", label: "Demo · sensitive source", icon: "⊘", primary: false, disabled: false, danger: true }
+        { id: "block", label: "Run discretion check", icon: "⊘", primary: false, disabled: false, danger: true }
       ]
     }
   ];
@@ -77,8 +70,8 @@ export function FlowStrip({
       <div className="flow-header">
         <div className="flow-eyebrow">From the back of house</div>
         <div className="flow-sub">
-          A durable workflow stands behind each step. Anything marked <em>Demo</em> is a control for the judging path,
-          not a feature.
+          A durable workflow stands behind each step. Staff actions remain source-grounded, permissioned, and
+          manager-reviewed.
         </div>
       </div>
       <div className="flow-acts">

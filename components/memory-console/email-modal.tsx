@@ -1,10 +1,32 @@
 import type { DesignGuest } from "@/components/memory-console/types";
 
-export function EmailModal({ guest, open, onClose }: { guest: DesignGuest; open: boolean; onClose: () => void }) {
+export function EmailModal({
+  guest,
+  open,
+  onClose,
+  bookingAction,
+  approvalAction
+}: {
+  guest: DesignGuest;
+  open: boolean;
+  onClose: () => void;
+  bookingAction?: {
+    label: string;
+    route: string;
+    onBook: () => void;
+  };
+  approvalAction?: {
+    label: string;
+    status: string;
+    onApprove: () => void;
+  };
+}) {
   if (!open) return null;
+  const showLondonImage =
+    guest.email.property.toLowerCase().includes("london") || guest.email.subject.toLowerCase().includes("london");
 
   return (
-    <div className="email-overlay" onClick={onClose}>
+    <div className="email-overlay" role="dialog" aria-modal="true" aria-label={`${guest.name} recommendation email`} onClick={onClose}>
       <div className="email-card" onClick={(event) => event.stopPropagation()}>
         <div className="email-card-head">
           <div className="email-chrome">
@@ -30,6 +52,13 @@ export function EmailModal({ guest, open, onClose }: { guest: DesignGuest; open:
             </div>
           </div>
           <div className="email-divider" />
+          {showLondonImage && (
+            <img
+              className="email-hero-image"
+              src="/rosewood-living-profile/images/rosewood-london-entrance.webp"
+              alt="Rosewood London entrance"
+            />
+          )}
           <p className="email-body">{guest.email.body}</p>
           {guest.email.itinerary.length > 0 && (
             <div className="email-itinerary">
@@ -41,11 +70,20 @@ export function EmailModal({ guest, open, onClose }: { guest: DesignGuest; open:
               ))}
             </div>
           )}
+          {bookingAction && (
+            <div className="email-booking-cta">
+              <span>Reserve this stay</span>
+              <button onClick={bookingAction.onBook}>{bookingAction.label}</button>
+              <small>{bookingAction.route}</small>
+            </div>
+          )}
           <div className="email-foot">
-            <span className="email-status">Needs review · staff approval required</span>
+            <span className="email-status">{approvalAction?.status ?? "Needs review · staff approval required"}</span>
             <div className="email-actions">
               <button className="ghost-btn">Edit copy</button>
-              <button className="ghost-btn primary">Approve email</button>
+              <button className="ghost-btn primary" onClick={approvalAction?.onApprove}>
+                {approvalAction?.label ?? "Approve email"}
+              </button>
             </div>
           </div>
         </div>

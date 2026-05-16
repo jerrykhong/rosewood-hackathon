@@ -32,9 +32,9 @@ export async function generateStaffBriefScript(input: {
 export function fallbackStaffBrief(): StaffBriefResult {
   return {
     spokenScript:
-      "Brief for Scarfes Bar host team. The guest shared that DarkSide felt memorable for live jazz, low-lit design, and rare spirits. Mention Scarfes naturally if asked. Do not imply tracking.",
+      "Brief for DarkSide host team. Sarah Smith is checking out on her birthday. Recognition should be discreet. She shared that DarkSide felt memorable for live jazz and low-lit design. Do not imply tracking.",
     keyMemory: "Guest-shared DarkSide atmosphere memory.",
-    serviceConstraints: ["No onions", "No pickles", "No tomatoes"],
+    serviceConstraints: ["No dietary exclusions on file"],
     doNotSay: ["we saw", "we noticed", "we tracked", "internal scoring"],
     staffAction: "Offer Scarfes as an optional recommendation if the guest asks for a London evening plan."
   };

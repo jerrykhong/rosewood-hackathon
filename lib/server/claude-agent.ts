@@ -25,7 +25,7 @@ export async function runClaudeAgent(agentName: string, task: string): Promise<C
   const started = Date.now();
   const triggeredAt = nowIso();
 
-  if (!process.env.ANTHROPIC_API_KEY || process.env.CLAUDE_AGENT_SDK_LIVE !== "1") {
+  if (!process.env.ANTHROPIC_API_KEY || process.env.CLAUDE_AGENT_SDK_LIVE === "0") {
     return {
       mode: "demo-agent-sdk",
       agentName,
@@ -47,7 +47,8 @@ export async function runClaudeAgent(agentName: string, task: string): Promise<C
       prompt: task,
       options: {
         maxTurns: 1,
-        maxBudgetUsd: 0.08,
+        maxBudgetUsd: 0.02,
+        model: process.env.CLAUDE_AGENT_MODEL ?? "haiku",
         permissionMode: "default",
         tools: [],
         outputFormat: { type: "json_schema", schema: agentOutputSchema },

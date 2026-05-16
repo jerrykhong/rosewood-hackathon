@@ -11,7 +11,7 @@ describe("API contract smoke tests", () => {
     const payload = await response.json();
 
     expect(payload.ok).toBe(true);
-    expect(payload.heroGuestId).toBe("guest_jazz_design");
+    expect(payload.heroGuestId).toBe("guest_first_timer");
     expect(payload.guestIds).toHaveLength(9);
     expect(payload.guestIds[0]).toBe("guest_first_timer");
   });
@@ -21,31 +21,31 @@ describe("API contract smoke tests", () => {
     const response = await stateGet();
     const payload = await response.json();
 
-    expect(payload.state.heroGuestId).toBe("guest_jazz_design");
+    expect(payload.state.heroGuestId).toBe("guest_first_timer");
     expect(payload.aiMode).toBe("demo");
     expect(payload.state.stayEvents.length).toBeGreaterThanOrEqual(15);
-    expect(payload.hero.guest.displayName).toBe("Elena Marquez");
+    expect(payload.hero.guest.displayName).toBe("Sarah Smith");
     expect(payload.bundles).toHaveLength(9);
   });
 
   it("generates the recommendation email preview route", async () => {
     resetState();
-    const request = new Request("http://localhost/api/guests/guest_jazz_design/recommendation-email", {
+    const request = new Request("http://localhost/api/guests/guest_first_timer/recommendation-email", {
       method: "POST",
       body: JSON.stringify({ trigger: "email_timer_fire" })
     });
-    const response = await recommendationEmailPost(request, { params: Promise.resolve({ id: "guest_jazz_design" }) });
+    const response = await recommendationEmailPost(request, { params: Promise.resolve({ id: "guest_first_timer" }) });
     const payload = await response.json();
 
     expect(payload.ok).toBe(true);
-    expect(payload.emailId).toContain("guest_jazz_design");
+    expect(payload.emailId).toContain("guest_first_timer");
     expect(payload.privacyState).toBe("PASS_WITH_NOTES");
   });
 
   it("returns a BLOCK verdict for the privacy demo route", async () => {
     resetState();
-    const response = await blockDemoPost(new Request("http://localhost/api/guests/guest_jazz_design/privacy/block-demo"), {
-      params: Promise.resolve({ id: "guest_jazz_design" })
+    const response = await blockDemoPost(new Request("http://localhost/api/guests/guest_first_timer/privacy/block-demo"), {
+      params: Promise.resolve({ id: "guest_first_timer" })
     });
     const payload = await response.json();
 

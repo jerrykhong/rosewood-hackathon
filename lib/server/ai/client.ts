@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { z } from "zod";
 
-const MODEL = "claude-opus-4-7";
+const MODEL = process.env.ANTHROPIC_MODEL ?? "claude-haiku-4-5-20251001";
 let client: Anthropic | null = null;
 
 function getClient() {
@@ -31,7 +31,6 @@ export async function callStructured<TSchema extends z.ZodType>(
     const message = await anthropic.messages.parse({
       model: MODEL,
       max_tokens: options.maxTokens ?? 1200,
-      thinking: { type: "adaptive" },
       messages: [{ role: "user", content: prompt }],
       output_config: {
         format: zodOutputFormat(schema)

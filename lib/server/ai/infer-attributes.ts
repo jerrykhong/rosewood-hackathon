@@ -32,9 +32,9 @@ export function fallbackAttributeInference(): AttributeInferenceResult & LivingP
   return {
     incomeTier: "ultra",
     lifeStage: "young_professional",
-    travelParty: "solo",
-    tripMotivation: "culture_exploration",
-    homeBase: "international_nonwestern",
+    travelParty: "couple",
+    tripMotivation: "status_scene",
+    homeBase: "major_metro",
     tripPace: "fast_curated",
     sourceEventIds: ["event_prearrival_booking", "event_darkside_guest_comment", "event_cross_property_london_booking"],
     rejectedInferences: ["relationship status", "health or sleep pattern", "late-night routine", "country-of-origin inference"]

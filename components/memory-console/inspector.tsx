@@ -163,7 +163,7 @@ function AuditTab({ guest }: { guest: DesignGuest }) {
     ["Personalized outreach", true],
     ["In-stay observation", true],
     ["Memory across our houses", true],
-    ["Sensitive signals", guest.id === "guest_jazz_design"],
+    ["Sensitive signals", guest.id === "guest_first_timer"],
     ["Brief in voice", true]
   ];
 

@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unreasonable Continuity Demo Storyboard</title>
+  <style type="text/css">
+    :root {
+      color-scheme: light;
+      --ink: #191817;
+      --muted: #625c55;
+      --line: #d9d1c6;
+      --paper: #fbfaf7;
+      --panel: #ffffff;
+      --charcoal: #252322;
+      --rose: #8f4d52;
+      --moss: #4e6a57;
+      --brass: #9c7a35;
+      --blue: #365f7d;
+      --soft: #f0ece5;
+      --danger: #9b2f2f;
+      --ok: #2f6f50;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--charcoal);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .brand span,
+    .topbar .meta {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: clamp(40px, 7vw, 76px);
+      line-height: 0.96;
+      letter-spacing: 0;
+      margin: 0 0 18px;
+      max-width: 850px;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin: 0 0 14px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin: 0 0 10px;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    .thesis {
+      font-size: 21px;
+      color: var(--charcoal);
+      max-width: 740px;
+    }
+
+    .source-note {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .scene {
+      min-height: 360px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(25, 24, 23, 0.96), rgba(38, 35, 33, 0.9)),
+        repeating-linear-gradient(90deg, #171615 0, #171615 14px, #201d1b 14px, #201d1b 28px);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+    }
+
+    .scene-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .bottle {
+      min-height: 120px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 6px;
+      background: rgba(156, 122, 53, 0.22);
+      position: relative;
+    }
+
+    .bottle:before {
+      content: "";
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      width: 22px;
+      height: 20px;
+      transform: translateX(-50%);
+      border-radius: 4px 4px 0 0;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .scene-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 14px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .band {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 3px 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--soft);
+      margin-bottom: 10px;
+    }
+
+    .script {
+      counter-reset: step;
+      display: grid;
+      gap: 10px;
+    }
+
+    .script-row {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      padding: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .time {
+      font-weight: 800;
+      color: var(--rose);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .diagram {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .node {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 14px;
+      min-height: 112px;
+      position: relative;
+    }
+
+    .node strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .node p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .node:after {
+      content: ">";
+      position: absolute;
+      right: -11px;
+      top: 42%;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .node:last-child:after {
+      content: "";
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .tick {
+      border-top: 4px solid var(--blue);
+      background: var(--panel);
+      border-radius: 6px;
+      padding: 12px;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      min-height: 132px;
+    }
+
+    .tick:nth-child(2) {
+      border-top-color: var(--moss);
+    }
+
+    .tick:nth-child(3) {
+      border-top-color: var(--brass);
+    }
+
+    .tick:nth-child(4) {
+      border-top-color: var(--rose);
+    }
+
+    .tick:nth-child(5) {
+      border-top-color: var(--ok);
+    }
+
+    .tick:nth-child(6) {
+      border-top-color: var(--charcoal);
+    }
+
+    .tick strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .tick span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #f6f0e7;
+      background: #22201f;
+      border-radius: 8px;
+      padding: 16px;
+      border: 1px solid #3b3632;
+    }
+
+    .memory {
+      display: grid;
+      gap: 10px;
+    }
+
+    .memory-row {
+      display: grid;
+      grid-template-columns: 142px minmax(0, 1fr);
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+
+    .memory-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .memory-row span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .audio {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: var(--panel);
+    }
+
+    .play {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      border: 0;
+      background: var(--charcoal);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .bars {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(22, 1fr);
+      gap: 3px;
+      height: 46px;
+      align-items: end;
+    }
+
+    .bars i {
+      display: block;
+      background: var(--rose);
+      min-height: 8px;
+      border-radius: 2px;
+    }
+
+    .bars i:nth-child(3n) {
+      background: var(--brass);
+      height: 70%;
+    }
+
+    .bars i:nth-child(4n) {
+      background: var(--blue);
+      height: 45%;
+    }
+
+    .phone {
+      width: min(100%, 330px);
+      margin: 0 auto;
+      border: 10px solid #22201f;
+      border-radius: 28px;
+      background: #fff;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(25, 24, 23, 0.16);
+    }
+
+    .phone-screen {
+      padding: 18px;
+    }
+
+    .phone-top {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
+    .guest-copy {
+      font-size: 18px;
+      line-height: 1.35;
+      margin-bottom: 18px;
+    }
+
+    .consent {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--soft);
+    }
+
+    .points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      counter-reset: point;
+    }
+
+    .point {
+      counter-increment: point;
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 10px;
+      align-items: start;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .point:before {
+      content: counter(point);
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      background: var(--charcoal);
+      color: #fff;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .sources {
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .sources div {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sources div:last-child {
+      border-bottom: 0;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .diagram,
+      .timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .node:after {
+        content: "";
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 18px 14px 42px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .script-row,
+      .memory-row {
+        grid-template-columns: 1fr;
+      }
+
+      .diagram,
+      .timeline,
+      .points {
+        grid-template-columns: 1fr;
+      }
+
+      .scene {
+        min-height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topbar">
+      <div class="brand">
+        <div class="mark">UC</div>
+        <div>
+          <strong>Unreasonable Continuity</strong>
+          <span>Temporal-backed Guest Memory Engine</span>
+        </div>
+      </div>
+      <div class="meta">3-minute judge storyboard</div>
+    </div>
+
+    <div class="hero">
+      <div>
+        <h1>Checkout starts the relationship workflow.</h1>
+        <p class="thesis">OPERA handles billing. The Rosewood Memory Engine handles the relationship: memory, reasoning, approval, dispatch, and feedback.</p>
+        <p class="source-note">Brand anchor: Rosewood's own language centers connections, deeply personal relationships, belonging for one day or a lifetime, culture, community, and Sense of Place.</p>
+      </div>
+      <div class="scene">
+        <div>
+          <div class="label">Hero memory</div>
+          <h2>DarkSide to Scarfes</h2>
+          <p>Live jazz, rare spirits, room atmosphere, and design become a staff-approved cross-property memory.</p>
+        </div>
+        <div class="scene-grid">
+          <div class="bottle"></div>
+          <div class="bottle"></div>
+          <div class="bottle"></div>
+          <div class="bottle"></div>
+          <div class="bottle"></div>
+        </div>
+        <div class="scene-caption">
+          <span>Hong Kong stay</span>
+          <span>London opportunity</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="band">
+      <h2>3-Minute Demo Script</h2>
+      <div class="script">
+        <div class="script-row"><div class="time">0:00</div><div><strong>Open dashboard.</strong> The seeded guest relationship state is visible immediately: timeline, memories, workflow, opportunities, privacy, approval, and voice.</div></div>
+        <div class="script-row"><div class="time">0:25</div><div><strong>Trigger checkout.</strong> Checkout starts `GuestRelationshipWorkflow`, proving the stay ending is the beginning of a durable relationship process.</div></div>
+        <div class="script-row"><div class="time">0:50</div><div><strong>Extract memory.</strong> Claude structured output creates schema-valid memories from allowed sources only. Critical exclusions become `ServiceConstraint` records.</div></div>
+        <div class="script-row"><div class="time">1:15</div><div><strong>Fast-forward quiet period.</strong> A clearly labeled demo control advances the wait that production would handle with Temporal timers.</div></div>
+        <div class="script-row"><div class="time">1:40</div><div><strong>Create opportunity and draft.</strong> The system links a DarkSide memory to a Scarfes Bar staff action without exposing internal notes to the guest.</div></div>
+        <div class="script-row"><div class="time">2:05</div><div><strong>Show Discretion Check.</strong> The draft must explain why this guest, why now, which memory was used, and what may feel too familiar.</div></div>
+        <div class="script-row"><div class="time">2:30</div><div><strong>Play voice brief.</strong> ElevenLabs produces a staff readiness brief, not unsolicited guest contact.</div></div>
+        <div class="script-row"><div class="time">2:50</div><div><strong>Approve and dispatch.</strong> One click routes staff cards, voice readiness, guest-safe preview, and feedback signals.</div></div>
+      </div>
+    </div>
+
+    <div class="band">
+      <h2>Architecture Diagram</h2>
+      <div class="diagram">
+        <div class="node"><strong>Next.js App</strong><p>Staff dashboard, mobile preview, route handlers.</p></div>
+        <div class="node"><strong>Prisma + SQLite</strong><p>Guests, stays, memories, constraints, drafts, timeline.</p></div>
+        <div class="node"><strong>Temporal</strong><p>Durable relationship workflow and child workflows.</p></div>
+        <div class="node"><strong>Claude</strong><p>Structured JSON for extraction, proposals, privacy, scripts.</p></div>
+        <div class="node"><strong>Dispatch</strong><p>Owned staff actions, guest preview, voice readiness, feedback.</p></div>
+      </div>
+    </div>
+
+    <div class="band">
+      <h2>Temporal Timeline</h2>
+      <div class="timeline">
+        <div class="tick"><strong>Checkout</strong><span>Signal starts or resumes one workflow per guest.</span></div>
+        <div class="tick"><strong>Memory</strong><span>Allowed sources become approved memories and constraints.</span></div>
+        <div class="tick"><strong>Quiet Period</strong><span>Production waits on durable timers or signals.</span></div>
+        <div class="tick"><strong>Opportunity</strong><span>Program or booking signal creates a relevant staff action.</span></div>
+        <div class="tick"><strong>Approval</strong><span>Privacy review and human staff approval are required.</span></div>
+        <div class="tick"><strong>Dispatch</strong><span>Approved actions reach staff and compound future memory.</span></div>
+      </div>
+    </div>
+
+    <div class="band grid-2">
+      <div class="card">
+        <div class="label">Hero guest memory card</div>
+        <h2>Jazz/design guest</h2>
+        <div class="memory">
+          <div class="memory-row"><span>Allowed source</span><strong>Guest-shared comment plus staff-observed service note.</strong></div>
+          <div class="memory-row"><span>Memory</span><strong>DarkSide felt memorable because of live jazz, low-lit design, and rare spirits.</strong></div>
+          <div class="memory-row"><span>Opportunity</span><strong>Scarfes Bar recommendation if the guest asks for a London evening plan.</strong></div>
+          <div class="memory-row"><span>Do not say</span><strong>Anything implying tracking, surveillance, or internal scoring.</strong></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="label">Claude structured output example</div>
+        <pre>{
+  "verdict": "PASS_WITH_NOTES",
+  "whatMayFeelTooFamiliar": [
+    "Mentioning exact internal staff notes",
+    "Implying the guest was tracked between cities"
+  ],
+  "allowedSourcesUsed": [
+    "guest-shared",
+    "staff-observed service note"
+  ],
+  "blockedInferences": [],
+  "requiredStaffAction": "Host must approve before guest-facing use."
+}</pre>
+      </div>
+    </div>
+
+    <div class="band grid-2">
+      <div>
+        <h2>ElevenLabs Staff Brief Moment</h2>
+        <p>The audio is for staff readiness. It gives the host the right context and the boundaries: mention Scarfes naturally, do not imply tracking, do not expose internal reasoning.</p>
+        <div class="audio">
+          <button class="play" type="button" title="Play staff brief">></button>
+          <div class="bars">
+            <i style="height:28%">&nbsp;</i><i style="height:62%">&nbsp;</i><i>&nbsp;</i><i>&nbsp;</i><i style="height:80%">&nbsp;</i><i style="height:35%">&nbsp;</i><i>&nbsp;</i><i style="height:76%">&nbsp;</i><i>&nbsp;</i><i style="height:55%">&nbsp;</i><i style="height:42%">&nbsp;</i><i>&nbsp;</i><i style="height:66%">&nbsp;</i><i style="height:30%">&nbsp;</i><i>&nbsp;</i><i style="height:78%">&nbsp;</i><i style="height:50%">&nbsp;</i><i>&nbsp;</i><i style="height:40%">&nbsp;</i><i style="height:86%">&nbsp;</i><i>&nbsp;</i><i style="height:58%">&nbsp;</i>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2>Guest Mobile Preview</h2>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-top"><span>Rosewood</span><span>Preview</span></div>
+            <p class="guest-copy">While you are in London, our team can help with an evening bar reservation that matches the live jazz atmosphere you told us you enjoyed.</p>
+            <div class="consent">Personalization is on. You can change relationship memory and outreach preferences at any time.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="band">
+      <h2>No-Retraining Staff Cards</h2>
+      <div class="grid-3">
+        <div class="card"><div class="label">Know</div><p>Guest loved DarkSide's live jazz and low-lit design atmosphere.</p></div>
+        <div class="card"><div class="label">Do</div><p>Suggest Scarfes Bar naturally if asked for a London evening plan.</p></div>
+        <div class="card"><div class="label">Do Not</div><p>Do not imply tracking. Do not mention internal notes or scoring.</p></div>
+        <div class="card"><div class="label">Critical</div><p>No onions, pickles, or tomatoes. Verified service constraint.</p></div>
+        <div class="card"><div class="label">Source</div><p>Guest-shared comment plus staff-observed Hong Kong stay note.</p></div>
+        <div class="card"><div class="label">Dispatch</div><p>One click routes role cards, voice brief, guest preview, and feedback signal.</p></div>
+      </div>
+    </div>
+
+    <div class="band">
+      <h2>Top 10 Judge Walkthrough Points</h2>
+      <div class="points">
+        <div class="point">Directly solves post-stay relationship continuity.</div>
+        <div class="point">Checkout starts a durable workflow.</div>
+        <div class="point">Not a chatbot or generic RAG wrapper.</div>
+        <div class="point">Uses multiple realistic luxury guest profiles.</div>
+        <div class="point">Turns emotional memory into practical staff action.</div>
+        <div class="point">Preserves human staff approval.</div>
+        <div class="point">Has a visible Discretion Check.</div>
+        <div class="point">Shows cross-property continuity through DarkSide and Scarfes.</div>
+        <div class="point">Uses voice for staff readiness, not unsolicited guest contact.</div>
+        <div class="point">Owns every layer after the PMS: memory, reasoning, approval, dispatch, and feedback.</div>
+      </div>
+    </div>
+
+    <div class="band">
+      <h2>Official Source Notes</h2>
+      <div class="sources">
+        <div><strong>Rosewood Our Story:</strong> relationship, belonging, culture, connection, and Sense of Place language. https://www.rosewoodhotels.com/en/about/our-story</div>
+        <div><strong>DarkSide:</strong> rare spirits, vintage cigars, classic cocktails, and live jazz. https://www.rosewoodhotels.com/en/hong-kong/dining/darkside</div>
+        <div><strong>Scarfes Bar:</strong> cocktails, live jazz, and memorable bar experience positioning. https://www.rosewoodhotels.com/en/london/dining/scarfes-bar</div>
+        <div><strong>Temporal:</strong> durable execution for processes that resume after crashes, failures, outages, and long waits. https://docs.temporal.io/</div>
+        <div><strong>Anthropic:</strong> structured outputs for schema-valid parseable JSON. https://platform.claude.com/docs/en/build-with-claude/structured-outputs</div>
+        <div><strong>ElevenLabs:</strong> text-to-speech with voice settings and emotional context from text. https://elevenlabs.io/docs/capabilities/text-to-speech</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

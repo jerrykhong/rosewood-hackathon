@@ -1,0 +1,181 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Guest {
+  id          String   @id
+  displayName String
+  segment     String
+  homeMarket  String
+  guestToken  String   @unique
+  summary     String
+  createdAt   DateTime
+  updatedAt   DateTime
+}
+
+model Property {
+  id               String @id
+  name             String
+  city             String
+  country          String
+  brandNotes       String
+  senseOfPlaceTags String
+}
+
+model Stay {
+  id            String @id
+  guestId       String
+  propertyId    String
+  arrivalDate   String
+  departureDate String
+  purpose       String
+  status        String
+}
+
+model StayNote {
+  id         String   @id
+  stayId     String
+  sourceType String
+  authorRole String
+  body       String
+  sensitivity String
+  createdAt  DateTime
+}
+
+model Memory {
+  id               String   @id
+  guestId          String
+  sourceNoteId     String
+  sourceType       String
+  category         String
+  summary          String
+  confidence       Float
+  usefulnessScore  Float
+  sensitivity      String
+  approvedForReuse Boolean
+  createdAt        DateTime
+}
+
+model ServiceConstraint {
+  id             String  @id
+  guestId        String
+  constraintType String
+  label          String
+  severity       String
+  source         String
+  staffVerified  Boolean
+}
+
+model ConsentSetting {
+  id                          String   @id
+  guestId                     String   @unique
+  relationshipMemoryEnabled   Boolean
+  personalizedOutreachEnabled Boolean
+  voiceBriefEnabled           Boolean
+  updatedBy                   String
+  updatedAt                   DateTime
+}
+
+model CulturalProgram {
+  id          String @id
+  propertyId  String
+  name        String
+  programType String
+  description String
+  startsAt    DateTime
+  endsAt      DateTime
+  tags        String
+}
+
+model Opportunity {
+  id           String   @id
+  guestId      String
+  propertyId   String
+  programId    String
+  triggerType  String
+  status       String
+  whyThisGuest String
+  whyNow       String
+  memoryUsedId String
+  createdAt    DateTime
+}
+
+model OutreachDraft {
+  id             String    @id
+  opportunityId  String
+  channel        String
+  subject        String
+  body           String
+  approvalState  String
+  privacyState   String
+  privacyNotes   String
+  discretionRisk String
+  createdAt      DateTime
+  approvedAt     DateTime?
+  approvedBy     String?
+}
+
+model VoiceBrief {
+  id        String   @id
+  draftId   String
+  script    String
+  audioPath String
+  provider  String
+  voiceId   String
+  cached    Boolean
+  createdAt DateTime
+}
+
+model TimelineEvent {
+  id         String   @id
+  guestId    String
+  type       String
+  summary    String
+  metadata   String
+  occurredAt DateTime
+}
+
+model WorkflowRun {
+  id            String   @id
+  guestId       String
+  workflowId    String
+  runId         String
+  status        String
+  lastKnownStep String
+  startedAt     DateTime
+  updatedAt     DateTime
+}
+
+model DispatchRun {
+  id          String    @id
+  draftId     String
+  requestedBy String
+  status      String
+  startedAt   DateTime
+  completedAt DateTime?
+}
+
+model DispatchAction {
+  id            String @id
+  dispatchRunId String
+  target        String
+  channel       String
+  summary       String
+  status        String
+  payload       String
+}
+
+model MemoryFeedbackSignal {
+  id            String   @id
+  guestId       String
+  dispatchRunId String
+  signalType    String
+  summary       String
+  source        String
+  createdAt     DateTime
+}

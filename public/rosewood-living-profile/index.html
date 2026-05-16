@@ -1,0 +1,1471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Rosewood Living Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<script type="application/json" id="speaker-notes">
+[
+"Every luxury hotel will tell you they offer personalized service. But personalization requires memory. And for most hotels — memory ends at checkout. We think that's a fundamental design flaw. And we built something to fix it.",
+"Rosewood Living Profile treats checkout not as the end of a relationship — but as the beginning of one. It starts learning the moment a guest books. It remembers after they leave. And it uses everything it knows to make the next arrival feel like the hotel already knew them.",
+"Meet Sarah Smith. First-time Rosewood guest. Booking: Hong Kong. We know almost nothing — yet. But her booking tells us things. A suite. Five nights. Amex Centurion. Manhattan address. Two adults.",
+"From a single booking, the Living Profile makes its first inference. Six attributes — captured under consent, sensitivity-tagged. Twelve domains of consented signal, ready to populate as her stay unfolds. This is the substrate the entire system reasons over.",
+"Those six attributes map deterministically to one of ten guest archetypes. Sarah lands in B10 — Next-Gen Inheritor. Each bucket comes pre-mapped to the Rosewood properties her cohort tends to love next.",
+"48 hours out, her concierge sends one warm message — not a survey, just: 'Is there anything you'd like arranged before you arrive?' Sarah replies: 'A table at DarkSide. And we love jazz.' Two sentences. The system now knows more about Sarah than most hotels learn in a week.",
+"Sarah checks out. For most hotels, this is where it ends. For the Living Profile, this is where it begins. A durable workflow starts — not a marketing drip — a relationship that lives for months, responds to signals, and waits for the right moment.",
+"Three months later, Sarah receives a message from her concierge. By name. Referencing Hong Kong. Mentioning that Scarfes Bar in London has a jazz residency she'd love. A three-day itinerary. A soft offer. That's not a campaign. That's a relationship.",
+"Six months later, Sarah books London. This time, we know her. The room is right. The jazz is playing. The Negroni is waiting. Her concierge says: 'Welcome back, Ms. Smith. Your table at Scarfes is at eight.' She didn't ask. She didn't fill out a form. She just felt — genuinely remembered.",
+"What makes this different from a CRM? The relationship is durable — it outlives the stay by months. A discretion engine refuses to surface anything that would feel intrusive. Nothing reaches a guest without staff approval first.",
+"Rosewood's philosophy is A Sense of Place. We think guests deserve A Sense of Being Known. Thank you."
+]
+</script>
+
+<style>
+:root {
+  /* Rosewood editorial palette */
+  --manila:        #FBEEE4;
+  --manila-deep:   #F4E1D2;
+  --paper:         #FAF6F1;
+  --ink:           #002238;
+  --ink-deep:      #001520;
+  --ink-soft:      #0B2D44;
+  --gold:          #BE9861;
+  --gold-shade:    #A58554;
+  --gold-tint:     #DFCCB0;
+  --rose:          #C78489;
+  --moss:          #86AF62;
+  --rule:          rgba(0,34,56,.18);
+  --rule-light:    rgba(251,238,228,.22);
+  --shadow-card:   0 30px 60px -30px rgba(0,34,56,.35), 0 2px 0 rgba(0,34,56,.05);
+
+  /* Type */
+  --serif:  "Cormorant Garamond", "EB Garamond", Georgia, serif;
+  --sans:   "Inter", -apple-system, system-ui, sans-serif;
+  --type-display:   168px;
+  --type-title:     96px;
+  --type-h:         72px;
+  --type-subtitle:  44px;
+  --type-body:      30px;
+  --type-small:     24px;
+  --type-eyebrow:   24px;
+
+  /* Spacing */
+  --pad-x:      120px;
+  --pad-y:      110px;
+  --pad-bottom: 96px;
+  --gap-title:  52px;
+  --gap-item:   28px;
+}
+
+html, body { margin: 0; padding: 0; background: #0d1418; }
+body { font-family: var(--sans); color: var(--ink); }
+
+deck-stage { background: #0d1418; }
+deck-stage > section {
+  background: var(--manila);
+  color: var(--ink);
+  font-family: var(--sans);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Universal letter spacing for serif display */
+.serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; line-height: 1.02; }
+.sans  { font-family: var(--sans); }
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: var(--type-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.gold { color: var(--gold); }
+.rose { color: var(--rose); }
+.moss { color: var(--moss); }
+
+/* Hairline rules */
+.rule {
+  height: 1px;
+  background: var(--rule);
+  border: 0;
+  margin: 0;
+}
+.rule-light { background: var(--rule-light); }
+.rule-gold { background: var(--gold); height: 2px; }
+
+/* Slide shells */
+.slide {
+  width: 100%;
+  height: 100%;
+  padding: var(--pad-y) var(--pad-x) var(--pad-bottom);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+.slide.ink { background: var(--ink); color: var(--manila); }
+.slide.ink .eyebrow { color: var(--gold); }
+.slide.ink .rule { background: var(--rule-light); }
+.slide.center { justify-content: center; align-items: flex-start; }
+
+/* Header / footer chrome */
+.chrome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--sans);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.chrome-bottom {
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  bottom: 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--sans);
+  font-size: 24px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+  opacity: .55;
+}
+.wordmark {
+  font-family: var(--serif);
+  font-size: 28px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Image slot defaults */
+image-slot {
+  display: block;
+  background: var(--ink);
+}
+.imgshade::after{
+  content:"";
+  position:absolute; inset:0;
+  background: linear-gradient(180deg, rgba(0,21,32,.05) 0%, rgba(0,21,32,.55) 70%, rgba(0,21,32,.85) 100%);
+  pointer-events:none;
+}
+
+/* Manila paper texture (subtle) */
+.paper-grain::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(190,152,97,.06) 0, transparent 38%),
+    radial-gradient(circle at 84% 78%, rgba(199,132,137,.05) 0, transparent 42%);
+  pointer-events: none;
+}
+
+/* ===== Slide 1: HOOK — dark luxury mood ===== */
+.hook {
+  position: relative;
+  width: 100%; height: 100%;
+  background: #0a141a;
+  color: var(--manila);
+  overflow: hidden;
+}
+.hook .bg { position: absolute; inset: 0; }
+.hook .bg image-slot { width: 100%; height: 100%; }
+.hook .grad {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10,20,26,.35) 0%, rgba(10,20,26,.15) 30%, rgba(10,20,26,.55) 60%, rgba(10,20,26,.94) 100%);
+  pointer-events: none;
+}
+.hook .content {
+  position: absolute;
+  inset: 0;
+  padding: var(--pad-y) var(--pad-x) var(--pad-bottom);
+  display: flex; flex-direction: column; justify-content: space-between;
+  box-sizing: border-box;
+}
+.hook .top {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.hook .quote {
+  max-width: 1680px;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 100px;
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+}
+.hook .quote em {
+  font-style: italic; color: var(--gold); font-weight: 400;
+}
+
+/* ===== Slide 2: turn ===== */
+.turn {
+  background: var(--manila);
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: center;
+  padding: 0 var(--pad-x);
+}
+.turn-line {
+  font-family: var(--serif);
+  font-size: 120px;
+  line-height: 1.06;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  max-width: 1500px;
+}
+.turn-line .strike { text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: var(--rose); }
+.turn-line em { font-style: italic; color: var(--gold); font-weight: 500; }
+
+/* ===== Slide 3: TITLE ===== */
+.title-slide { background: var(--manila); position: relative; }
+.title-mark {
+  font-family: var(--serif);
+  font-size: 24px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-shade);
+}
+.title-name {
+  font-family: var(--serif);
+  font-size: 220px;
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  margin: 36px 0 56px;
+}
+.title-name em { font-style: italic; font-weight: 300; color: var(--gold); }
+.title-thesis {
+  font-family: var(--serif);
+  font-size: 52px;
+  line-height: 1.18;
+  font-weight: 400;
+  max-width: 1400px;
+  color: var(--ink);
+  font-style: italic;
+}
+
+/* ===== Slide 4: Meet Sarah — split editorial ===== */
+.split {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  width: 100%; height: 100%;
+}
+.split .left {
+  padding: var(--pad-y) var(--pad-x);
+  display: flex; flex-direction: column; justify-content: center;
+  background: var(--manila);
+}
+.split .right {
+  position: relative;
+  background: var(--ink-deep);
+  overflow: hidden;
+}
+.split .right image-slot { width: 100%; height: 100%; }
+.split .right .label {
+  position: absolute; left: 40px; bottom: 36px;
+  color: var(--manila);
+  font-family: var(--sans);
+  font-size: 24px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+  opacity: .85;
+  z-index: 2;
+  text-shadow: 0 2px 14px rgba(0,0,0,.6);
+}
+
+/* Booking ticket */
+.ticket {
+  margin-top: 56px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 36px 40px 40px;
+  box-shadow: var(--shadow-card);
+  max-width: 720px;
+}
+.ticket-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 18px; margin-bottom: 22px;
+}
+.ticket-head .t-id {
+  font-family: "ui-monospace", "SFMono-Regular", Menlo, monospace;
+  font-size: 24px; letter-spacing: 0.08em; color: var(--gold-shade);
+}
+.ticket-head .t-stamp {
+  font-family: var(--sans); font-size: 24px; letter-spacing: 0.18em;
+  text-transform: uppercase; font-weight: 600; color: var(--ink);
+}
+.ticket-rows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 40px;
+}
+.ticket-row .k {
+  font-family: var(--sans); font-size: 24px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--gold-shade); font-weight: 600;
+  margin-bottom: 6px;
+}
+.ticket-row .v {
+  font-family: var(--serif); font-size: 32px; line-height: 1.18;
+  color: var(--ink); font-weight: 500;
+}
+
+/* ===== Slide 5: Sarah's Living Profile (attributes + 12 domains) ===== */
+.substrate {
+  background: var(--ink);
+  color: var(--manila);
+  padding: 64px var(--pad-x) 56px;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  row-gap: 32px;
+}
+.sub-head {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: end;
+  gap: 80px;
+}
+.sub-head h2 {
+  font-family: var(--serif);
+  font-size: 96px;
+  font-weight: 400;
+  line-height: 1;
+  margin: 14px 0 0;
+  letter-spacing: -0.015em;
+}
+.sub-head h2 em { color: var(--gold); font-style: italic; font-weight: 300; }
+.sub-head .blurb {
+  font-family: var(--sans); font-size: 26px; line-height: 1.45;
+  color: var(--manila); opacity: .85;
+}
+
+/* Attributes panel — 3 cols x 2 rows */
+.attrs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px 56px;
+  align-content: start;
+}
+.attr {
+  border-top: 1px solid var(--rule-light);
+  padding-top: 16px;
+}
+.attr .k {
+  font-family: var(--sans); font-size: 24px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 10px;
+}
+.attr .v {
+  font-family: var(--serif); font-size: 44px; font-weight: 500;
+  line-height: 1.05; color: var(--manila); letter-spacing: -0.005em;
+}
+.attr .v .mute { color: var(--manila); opacity: .45; font-size: 34px; }
+
+/* ===== Slide 6: The 10 buckets ===== */
+.buckets-slide {
+  background: var(--manila);
+  padding: 80px var(--pad-x) 60px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  row-gap: 48px;
+}
+.buckets-head {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: end;
+  gap: 80px;
+}
+.buckets-head h2 {
+  font-family: var(--serif);
+  font-size: 88px;
+  font-weight: 400;
+  line-height: 1;
+  margin: 14px 0 0;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.buckets-head h2 em { font-style: italic; color: var(--gold-shade); font-weight: 400; }
+.buckets-head .blurb {
+  font-family: var(--sans); font-size: 24px; line-height: 1.45;
+  color: var(--ink); opacity: .75;
+}
+.bucket-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 18px;
+}
+.bcard {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 24px 22px 22px;
+  display: flex; flex-direction: column;
+  gap: 12px;
+  position: relative;
+}
+.bcard .bid {
+  font-family: var(--sans);
+  font-size: 24px; font-weight: 700;
+  letter-spacing: 0.28em;
+  color: var(--gold-shade);
+}
+.bcard .bname {
+  font-family: var(--serif);
+  font-size: 30px; font-weight: 500;
+  line-height: 1.08; letter-spacing: -0.005em;
+  color: var(--ink);
+  margin-top: auto;
+}
+.bcard.match {
+  background: var(--ink);
+  border: 1px solid var(--gold);
+  color: var(--manila);
+  box-shadow: 0 24px 50px -20px rgba(0,34,56,.5), 0 0 0 4px rgba(190,152,97,.18);
+}
+.bcard.match .bid { color: var(--gold); }
+.bcard.match .bname { color: var(--manila); }
+.bcard.match::after {
+  content: "Sarah";
+  position: absolute;
+  top: -16px; right: 16px;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 6px 14px;
+  font-family: var(--sans); font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px rgba(0,0,0,.2);
+}
+.bcard .recs {
+  font-family: var(--sans); font-size: 24px;
+  letter-spacing: 0.04em; line-height: 1.35;
+  color: var(--gold-tint);
+  border-top: 1px solid rgba(190,152,97,.35);
+  padding-top: 12px;
+  margin-top: 6px;
+}
+
+/* 12-domain strip — 6 cols x 2 rows, stacked num/name */
+.domains {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+.domains .d {
+  border: 1px solid var(--rule-light);
+  padding: 14px 16px 14px;
+  display: flex; flex-direction: column; gap: 6px;
+  min-height: 90px; position: relative;
+}
+.domains .d .num {
+  font-family: var(--serif); font-size: 28px; color: var(--gold);
+  font-weight: 500; letter-spacing: 0.04em; line-height: 1;
+}
+.domains .d .name {
+  font-family: var(--sans); font-size: 24px; font-weight: 600;
+  letter-spacing: 0.02em; line-height: 1.15;
+  color: var(--manila); text-transform: uppercase;
+  padding-right: 24px;
+}
+.domains .d .dot {
+  position: absolute; right: 14px; top: 16px;
+  width: 10px; height: 10px; border-radius: 50%;
+}
+.dot-op { background: var(--moss); }
+.dot-pe { background: var(--gold); }
+.dot-se { background: var(--rose); }
+.dot-ns { background: rgba(251,238,228,.25); border: 1px solid rgba(251,238,228,.5); }
+.domains .d.active {
+  background: rgba(190,152,97,.12);
+  border-color: var(--gold);
+}
+.legend {
+  display: flex; gap: 36px;
+  font-family: var(--sans); font-size: 24px; color: var(--manila); opacity: .9;
+  letter-spacing: 0.04em;
+  align-items: center;
+}
+.legend .item { display: inline-flex; align-items: center; gap: 10px; }
+.legend .item .dot { width: 9px; height: 9px; border-radius: 50%; display:inline-block; }
+
+/* ===== Slide 6: pre-arrival message ===== */
+.msg-slide {
+  background: var(--manila);
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  width: 100%; height: 100%;
+}
+.msg-slide .left {
+  padding: var(--pad-y) 80px var(--pad-bottom) var(--pad-x);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.msg-slide .right {
+  position: relative; background: var(--ink-deep);
+  display: flex; align-items: center; justify-content: center;
+  padding: 80px 80px;
+}
+.msg-slide .right image-slot { position:absolute; inset: 0; width:100%; height:100%; }
+.msg-slide .right .grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,21,32,.55), rgba(0,21,32,.78)); }
+.phone {
+  position: relative; z-index: 2;
+  width: 480px; aspect-ratio: 9/19;
+  background: var(--ink);
+  border-radius: 56px;
+  padding: 28px 22px;
+  box-shadow: 0 40px 80px rgba(0,0,0,.6), inset 0 0 0 2px rgba(190,152,97,.25);
+  display: flex; flex-direction: column;
+}
+.phone .pill {
+  width: 110px; height: 8px; background: rgba(251,238,228,.18);
+  border-radius: 8px; margin: 4px auto 22px;
+}
+.phone .who {
+  text-align: center; color: var(--gold-tint); font-family: var(--sans);
+  font-size: 24px; letter-spacing: 0.22em; text-transform: uppercase;
+  font-weight: 600; padding-bottom: 16px;
+  border-bottom: 1px solid rgba(251,238,228,.12);
+}
+.phone .who .name { color: var(--manila); font-family: var(--serif); font-size: 26px;
+  letter-spacing: 0.02em; text-transform: none; font-weight: 500; margin-top: 4px; }
+.bubbles { padding: 28px 12px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.bubble { max-width: 80%; padding: 16px 18px; border-radius: 18px;
+  font-family: var(--sans); font-size: 24px; line-height: 1.4; }
+.bubble.them { align-self: flex-start; background: rgba(190,152,97,.15); color: var(--manila);
+  border-bottom-left-radius: 6px; }
+.bubble.you { align-self: flex-end; background: var(--manila); color: var(--ink);
+  border-bottom-right-radius: 6px; }
+.bubble .meta { display:block; margin-top: 6px; font-size: 24px; opacity:.55; letter-spacing: .08em; text-transform: uppercase; }
+
+.msg-quote {
+  font-family: var(--serif); font-size: 64px; line-height: 1.1;
+  font-weight: 400; max-width: 740px; margin: 0;
+}
+.msg-quote em { font-style: italic; color: var(--gold-shade); }
+
+/* memory captured chips */
+.captured {
+  margin-top: 44px; display: flex; flex-wrap: wrap; gap: 14px;
+}
+.chip {
+  display: inline-flex; align-items: center; gap: 12px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  padding: 12px 18px;
+  font-family: var(--sans); font-size: 24px; color: var(--ink); font-weight: 500;
+}
+.chip .dot { width: 10px; height: 10px; border-radius: 50%; }
+
+/* ===== Slide 7: Checkout — durable workflow ===== */
+.workflow {
+  background: var(--ink);
+  color: var(--manila);
+  padding: 100px var(--pad-x) 90px;
+  display: flex; flex-direction: column; gap: 56px;
+}
+.workflow h2 {
+  font-family: var(--serif); font-size: 96px; font-weight: 400;
+  margin: 0; line-height: 1.02; letter-spacing: -0.015em;
+}
+.workflow h2 em { font-style: italic; color: var(--gold); font-weight: 300; }
+
+.timeline {
+  position: relative;
+  margin-top: 18px;
+  padding: 60px 0 0;
+}
+.timeline .axis {
+  position: absolute;
+  left: 0; right: 0; top: 90px;
+  height: 1px; background: var(--rule-light);
+}
+.timeline .axis::after {
+  content: ""; position: absolute; right: -1px; top: -7px;
+  width: 0; height: 0;
+  border-left: 16px solid var(--gold);
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+}
+.steps {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1.1fr 1fr 1.1fr;
+  gap: 0;
+}
+.step {
+  position: relative;
+  padding-top: 70px;
+  padding-right: 24px;
+}
+.step::before {
+  content:"";
+  position: absolute; left: 0; top: 22px;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--gold);
+}
+.step.now::before { background: var(--gold); box-shadow: 0 0 0 8px rgba(190,152,97,.18); }
+.step.future::before { border-style: dashed; opacity: .7; }
+.step .when {
+  font-family: var(--sans); font-size: 24px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 10px;
+}
+.step .what {
+  font-family: var(--serif); font-size: 38px; font-weight: 500;
+  line-height: 1.15; color: var(--manila); margin-bottom: 10px;
+  letter-spacing: -0.005em;
+}
+.step .who {
+  font-family: var(--sans); font-size: 24px; color: var(--gold-tint);
+  opacity: .85; line-height: 1.4;
+}
+
+.wf-foot {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 80px;
+}
+.wf-foot .stat {
+  font-family: var(--serif); font-size: 38px; font-weight: 400;
+  font-style: italic; color: var(--gold-tint); max-width: 980px;
+  line-height: 1.25;
+}
+.wf-tag {
+  font-family: var(--sans); font-size: 24px; letter-spacing: 0.24em;
+  text-transform: uppercase; color: var(--gold); font-weight: 600;
+  text-align: right;
+}
+.wf-tag .b { display:block; color: var(--manila); font-family: var(--serif);
+  font-size: 30px; font-style: italic; letter-spacing: 0; text-transform: none;
+  font-weight: 400; opacity: .85; margin-top: 6px; }
+
+/* ===== Slide 8: 3 months later — Email surface ===== */
+.email-slide {
+  position: relative; background: #0a141a; color: var(--manila);
+  overflow: hidden; width: 100%; height: 100%;
+}
+.email-slide .bg, .email-slide .bg image-slot { position: absolute; inset: 0; width: 100%; height: 100%; }
+.email-slide .veil {
+  position: absolute; inset: 0;
+  background: linear-gradient(95deg, rgba(0,21,32,.92) 0%, rgba(0,21,32,.78) 42%, rgba(0,21,32,.35) 100%);
+}
+.email-slide .inner {
+  position: relative; z-index: 2;
+  height: 100%;
+  padding: 80px var(--pad-x) 80px;
+  display: grid; grid-template-columns: 1fr 1.05fr; gap: 80px;
+  align-items: center;
+  box-sizing: border-box;
+}
+.email-slide .copy h2 {
+  font-family: var(--serif); font-size: 96px; line-height: 1.02;
+  font-weight: 400; margin: 24px 0 28px; letter-spacing: -0.015em;
+}
+.email-slide .copy h2 em { color: var(--gold); font-style: italic; font-weight: 300; }
+.email-slide .copy p {
+  font-family: var(--serif); font-size: 36px; line-height: 1.32;
+  font-weight: 400; max-width: 720px; color: var(--gold-tint);
+  font-style: italic; margin: 0;
+}
+
+/* Email mockup */
+.email {
+  background: var(--paper); color: var(--ink);
+  border: 1px solid var(--rule);
+  box-shadow: 0 40px 80px rgba(0,0,0,.45);
+  max-width: 760px;
+  width: 100%;
+  padding: 0;
+  position: relative;
+}
+.email .e-head {
+  padding: 18px 32px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans); font-size: 24px; color: var(--gold-shade);
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.email .e-head .rows { flex: 1; min-width: 0; }
+.email .e-head .row { display: flex; gap: 14px; padding: 6px 0; align-items: baseline; }
+.email .e-head .k { width: 110px; text-transform: uppercase; font-weight: 600; opacity: .7;
+  letter-spacing: 0.18em; flex-shrink: 0; }
+.email .e-head .v { color: var(--ink); font-weight: 500; }
+.email .e-subj {
+  padding: 20px 32px 0;
+  font-family: var(--serif); font-size: 38px; color: var(--ink); font-weight: 500;
+  line-height: 1.2; letter-spacing: -0.005em;
+}
+.email .e-body {
+  padding: 14px 32px 20px;
+  font-family: var(--serif); font-size: 24px; line-height: 1.45; color: var(--ink);
+}
+.email .e-body p { margin: 0 0 12px; }
+.email .e-itin {
+  margin: 4px 32px 16px;
+  border-top: 1px dashed var(--rule);
+  padding-top: 14px;
+}
+.email .e-itin .label { font-family: var(--sans); font-size: 24px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-shade); margin-bottom: 12px; }
+.email .e-itin ul { list-style: none; margin: 0; padding: 0; }
+.email .e-itin li {
+  display: grid; grid-template-columns: 90px 1fr;
+  gap: 22px;
+  padding: 8px 0;
+  font-family: var(--serif); font-size: 24px; color: var(--ink);
+  line-height: 1.35;
+}
+.email .e-itin li b { font-weight: 600; color: var(--gold-shade); font-family: var(--sans);
+  font-size: 24px; letter-spacing: 0.16em; text-transform: uppercase; align-self: start; padding-top: 4px; }
+.email .e-foot {
+  padding: 14px 32px 20px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans); font-size: 24px;
+  color: var(--gold-shade);
+  letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
+}
+.email .stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--gold); color: var(--ink);
+  padding: 10px 16px;
+  font-family: var(--sans); font-size: 24px; letter-spacing: 0.22em;
+  text-transform: uppercase; font-weight: 700;
+  box-shadow: 0 4px 14px rgba(0,0,0,.25);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.email .stamp::before {
+  content: "";
+  display: inline-block;
+  width: 16px; height: 16px;
+  background: var(--ink);
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='black' d='M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/></svg>") center/contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='black' d='M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/></svg>") center/contain no-repeat;
+}
+
+/* ===== Slide 10: Role cards — for the floor ===== */
+.rolecards-slide {
+  background: var(--ink);
+  color: var(--manila);
+  width: 100%; height: 100%;
+  padding: 56px var(--pad-x) 56px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  row-gap: 24px;
+}
+.rolecards-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 80px;
+}
+.rolecards-head .left {
+  font-family: var(--sans); font-size: 24px; letter-spacing: 0.3em;
+  text-transform: uppercase; font-weight: 600; color: var(--gold);
+}
+.rolecards-head .right {
+  font-family: var(--serif); font-size: 26px; font-style: italic;
+  color: var(--gold-tint); opacity: .85;
+  text-align: right;
+}
+.rolecards-rule {
+  height: 1px; background: var(--gold); opacity: .8; margin: 4px 0 12px;
+}
+.rolecards-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  align-items: start;
+}
+.role {
+  padding: 0 24px;
+  border-right: 1px solid rgba(251,238,228,.16);
+  display: flex; flex-direction: column;
+  min-width: 0;
+}
+.role:first-child { padding-left: 0; }
+.role:last-child { padding-right: 0; border-right: 0; }
+.role-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+.role-head h3 {
+  font-family: var(--serif); font-size: 46px;
+  font-weight: 400; margin: 0; line-height: 1; color: var(--manila);
+  letter-spacing: -0.015em;
+}
+.role-head .pill {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--sans); font-size: 24px;
+  font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 10px 4px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.role-row {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px dashed rgba(251,238,228,.18);
+  align-items: start;
+}
+.role-row:first-of-type { border-top: 0; padding-top: 4px; }
+.role-row .lbl {
+  font-family: var(--sans); font-size: 24px;
+  font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  padding-top: 2px;
+}
+.role-row.know .lbl,
+.role-row.do .lbl,
+.role-row.from .lbl   { color: var(--gold); }
+.role-row.notdo .lbl  { color: var(--rose); }
+.role-row.hard .lbl   { color: var(--moss); }
+.role-row .val {
+  font-family: var(--sans); font-size: 24px; font-weight: 400;
+  line-height: 1.35; color: var(--manila);
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.role-row.from .val {
+  font-family: var(--serif); font-style: italic;
+  color: var(--gold-tint); opacity: .8;
+  font-size: 26px;
+  line-height: 1.3;
+}
+
+/* ===== Slide 10: differentiators ===== */
+.diff {
+  background: var(--manila);
+  padding: var(--pad-y) var(--pad-x);
+  display: grid; grid-template-rows: auto 1fr; row-gap: 56px;
+  height: 100%; width: 100%; box-sizing: border-box;
+}
+.diff h2 {
+  font-family: var(--serif); font-size: 88px; font-weight: 400;
+  margin: 0; line-height: 1; letter-spacing: -0.015em;
+}
+.diff h2 em { font-style: italic; color: var(--gold-shade); }
+.diff .cols {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px;
+  align-items: start;
+}
+.diff .col {
+  border-top: 2px solid var(--ink);
+  padding-top: 32px;
+}
+.diff .col .num {
+  font-family: var(--serif); font-size: 96px; color: var(--gold-shade);
+  font-weight: 400; line-height: 0.9; font-style: italic; margin-bottom: 22px;
+}
+.diff .col h3 {
+  font-family: var(--serif); font-size: 52px; font-weight: 500;
+  line-height: 1.04; margin: 0 0 22px; letter-spacing: -0.005em;
+}
+.diff .col p {
+  font-family: var(--sans); font-size: 26px; line-height: 1.5; color: var(--ink);
+  margin: 0; max-width: 480px;
+}
+
+/* ===== Slide 11: CLOSE ===== */
+.close {
+  background: var(--ink);
+  color: var(--manila);
+  position: relative;
+  width: 100%; height: 100%;
+  box-sizing: border-box;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 var(--pad-x);
+}
+.close .eyebrow { color: var(--gold); margin-bottom: 56px; }
+.close h1 {
+  font-family: var(--serif); font-weight: 300;
+  font-size: 180px; line-height: 1.02; letter-spacing: -0.025em;
+  margin: 0; max-width: 1500px;
+}
+.close h1 em { font-style: italic; color: var(--gold); font-weight: 400; }
+.close .signoff {
+  margin-top: 64px;
+  font-family: var(--serif); font-size: 32px; letter-spacing: 0.34em;
+  text-transform: uppercase; color: var(--gold-tint); font-weight: 500;
+  opacity: .9;
+}
+
+/* Tweaks panel anchor */
+#tweaks-root { position: fixed; right: 24px; bottom: 24px; z-index: 9999; }
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- ====================== SLIDE 1 — HOOK ====================== -->
+  <section data-label="01 Opening — memory ends at checkout">
+    <div class="hook">
+      <div class="bg">
+        <image-slot id="hook-darkside" shape="rect"
+          placeholder="Rosewood London entrance / hotel exterior"
+          src="images/rosewood-london-entrance.webp"></image-slot>
+      </div>
+      <div class="grad"></div>
+      <div class="content">
+        <div class="top">
+          <div class="wordmark">Rosewood</div>
+        </div>
+        <div>
+          <div class="quote">
+            Every luxury hotel will tell you<br/>
+            they offer personalized service.<br/>
+            <em>But personalization requires memory.</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== SLIDE 2 — TURN ====================== -->
+  <section data-label="02 Turn — and memory ends at checkout">
+    <div class="slide turn paper-grain" style="padding-top:0; padding-bottom:0;">
+      <div class="eyebrow gold" style="margin-bottom: 44px;">The design flaw</div>
+      <div class="turn-line">
+        And for most hotels —<br/>
+        <em>memory ends at checkout.</em>
+      </div>
+      <div class="chrome-bottom">
+        <span>Rosewood Living Profile</span>
+        <span>01 / Opening</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== SLIDE 3 — TITLE / THESIS ====================== -->
+  <section data-label="03 Title — Rosewood Living Profile">
+    <div class="slide title-slide center paper-grain" style="padding-top:0; padding-bottom:0;">
+      <div class="title-mark">A Rosewood proposal · 2026</div>
+      <h1 class="title-name">Rosewood<br/><em>Living&nbsp;Profile</em></h1>
+      <hr class="rule rule-gold" style="width: 240px; margin: 0;" />
+    </div>
+  </section>
+
+  <!-- ====================== SLIDE 4 — MEET ELENA ====================== -->
+  <section data-label="04 Meet Sarah Smith">
+    <div class="split">
+      <div class="left">
+        <div class="eyebrow gold">Act 1 · The first booking</div>
+        <h2 class="serif" style="font-size: 108px; margin: 18px 0 8px; line-height: 0.96;">
+          Meet Sarah<br/>Smith.
+        </h2>
+        <p class="serif" style="font-size: 38px; line-height: 1.3; max-width: 720px; color: var(--ink); margin: 24px 0 0; font-weight: 400;">
+          First-time Rosewood guest. <em>We know almost nothing — yet.</em>
+        </p>
+
+        <div class="ticket">
+          <div class="ticket-head">
+            <span class="t-id">BKG / RWHK · 2026-05-14</span>
+            <span class="t-stamp">Booking received</span>
+          </div>
+          <div class="ticket-rows">
+            <div class="ticket-row"><div class="k">Property</div><div class="v">Rosewood Hong Kong</div></div>
+            <div class="ticket-row"><div class="k">Stay</div><div class="v">5 nights · Harbour suite</div></div>
+            <div class="ticket-row"><div class="k">Party</div><div class="v">Two adults</div></div>
+            <div class="ticket-row"><div class="k">Card</div><div class="v">Amex Centurion</div></div>
+            <div class="ticket-row"><div class="k">Address</div><div class="v">Manhattan, NY</div></div>
+            <div class="ticket-row"><div class="k">Channel</div><div class="v">Direct, mobile</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="right">
+        <image-slot id="elena-hk" shape="rect"
+          placeholder="Rosewood Hong Kong / Victoria Harbour at dusk"
+          src="images/hong-kong-nightscape.webp"></image-slot>
+        <div class="label">Rosewood Hong Kong</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== SLIDE 5 — SARAH'S LIVING PROFILE ====================== -->
+  <section data-label="05 Sarah's Living Profile">
+    <div class="slide substrate">
+      <div class="sub-head">
+        <div>
+          <div class="eyebrow">First inference · from a single booking</div>
+          <h2>Sarah's <em>Living Profile.</em></h2>
+        </div>
+        <p class="blurb">
+          Six attributes, captured under consent.<br/>
+          Twelve domains of consented signal — ready to populate as her stay unfolds.
+        </p>
+      </div>
+
+      <div class="attrs">
+        <div class="attr">
+          <div class="k">Income tier</div>
+          <div class="v">Ultra <span class="mute">$500k+</span></div>
+        </div>
+        <div class="attr">
+          <div class="k">Life stage</div>
+          <div class="v">Young professional</div>
+        </div>
+        <div class="attr">
+          <div class="k">Travel party</div>
+          <div class="v">Couple</div>
+        </div>
+        <div class="attr">
+          <div class="k">Trip motivation</div>
+          <div class="v">Culture &amp; scene</div>
+        </div>
+        <div class="attr">
+          <div class="k">Home base</div>
+          <div class="v">Major metro <span class="mute">NYC</span></div>
+        </div>
+        <div class="attr">
+          <div class="k">Trip pace</div>
+          <div class="v">Fast, curated</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px;">
+          <div class="eyebrow">Twelve domains · ready to receive signal</div>
+          <div class="legend">
+            <span class="item"><span class="dot dot-op"></span>Operational</span>
+            <span class="item"><span class="dot dot-pe"></span>Personalized</span>
+            <span class="item"><span class="dot dot-se"></span>Sensitive</span>
+            <span class="item"><span class="dot dot-ns"></span>Never surfaced</span>
+          </div>
+        </div>
+        <div class="domains">
+          <div class="d active"><span class="dot dot-op"></span><span class="num">01</span><span class="name">Pre-arrival</span></div>
+          <div class="d"><span class="dot dot-op"></span><span class="num">02</span><span class="name">Arrival</span></div>
+          <div class="d"><span class="dot dot-pe"></span><span class="num">03</span><span class="name">In-room sensors</span></div>
+          <div class="d"><span class="dot dot-pe"></span><span class="num">04</span><span class="name">In-room touchpad</span></div>
+          <div class="d"><span class="dot dot-pe"></span><span class="num">05</span><span class="name">F&amp;B</span></div>
+          <div class="d"><span class="dot dot-pe"></span><span class="num">06</span><span class="name">Spa &amp; wellness</span></div>
+          <div class="d"><span class="dot dot-pe"></span><span class="num">07</span><span class="name">Concierge</span></div>
+          <div class="d"><span class="dot dot-se"></span><span class="num">08</span><span class="name">Property movement</span></div>
+          <div class="d"><span class="dot dot-pe"></span><span class="num">09</span><span class="name">Communications</span></div>
+          <div class="d"><span class="dot dot-op"></span><span class="num">10</span><span class="name">Post-stay</span></div>
+          <div class="d"><span class="dot dot-pe"></span><span class="num">11</span><span class="name">Cross-property</span></div>
+          <div class="d"><span class="dot dot-ns"></span><span class="num">12</span><span class="name">Never captured</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== SLIDE 6 — THE TEN BUCKETS ====================== -->
+  <section data-label="06 Ten archetypes — Sarah maps to B10">
+    <div class="slide buckets-slide paper-grain">
+      <div class="buckets-head">
+        <div>
+          <div class="eyebrow gold">Deterministic mapping · six attributes in</div>
+          <h2>Ten archetypes.<br/>Sarah → <em>B10.</em></h2>
+        </div>
+        <p class="blurb">
+          Every guest profile resolves to one of ten luxury-travel archetypes. Each archetype carries its own constellation of Rosewood properties that repeat guests in that cohort tend to love next.
+        </p>
+      </div>
+
+      <div class="bucket-grid">
+        <div class="bcard"><div class="bid">B01</div><div class="bname">Young Power Couple</div></div>
+        <div class="bcard"><div class="bid">B02</div><div class="bname">Wellness Pilgrim</div></div>
+        <div class="bcard"><div class="bid">B03</div><div class="bname">Family Legacy Traveler</div></div>
+        <div class="bcard"><div class="bid">B04</div><div class="bname">Founder Recovery</div></div>
+        <div class="bcard"><div class="bid">B05</div><div class="bname">Culinary Collector</div></div>
+        <div class="bcard"><div class="bid">B06</div><div class="bname">Art / Architecture Patron</div></div>
+        <div class="bcard"><div class="bid">B07</div><div class="bname">Assistant-Managed UHNW</div></div>
+        <div class="bcard"><div class="bid">B08</div><div class="bname">Competitive Luxury Convert</div></div>
+        <div class="bcard"><div class="bid">B09</div><div class="bname">Elder Affluent Ritualist</div></div>
+        <div class="bcard match">
+          <div class="bid">B10</div>
+          <div class="bname">Next-Gen Inheritor</div>
+          <div class="recs">Rosewood London · Hôtel de Crillon · Hôtel de la Marine</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== SLIDE 6 — PRE-ARRIVAL MESSAGE ====================== -->
+  <section data-label="07 Pre-arrival — DarkSide and jazz">
+    <div class="msg-slide">
+      <div class="left">
+        <div class="eyebrow gold">48 hours before arrival</div>
+        <p class="msg-quote" style="margin-top: 28px;">
+          One warm message —<br/>
+          <em>not a survey.</em>
+        </p>
+        <p class="serif" style="font-size: 34px; line-height: 1.4; max-width: 720px; margin: 36px 0 0; color: var(--ink); font-weight: 400;">
+          Two sentences. The system now knows more about Sarah than most hotels learn in a week.
+        </p>
+
+        <div class="captured">
+          <div class="chip"><span class="dot dot-pe"></span>Affinity · Live jazz</div>
+          <div class="chip"><span class="dot dot-pe"></span>Atmospheric bars</div>
+          <div class="chip"><span class="dot dot-op"></span>F&amp;B · DarkSide, night one</div>
+          <div class="chip"><span class="dot dot-pe"></span>Companion present</div>
+        </div>
+      </div>
+
+      <div class="right">
+        <image-slot id="msg-bg" shape="rect"
+          placeholder="Atmospheric bar / Hong Kong skyline at night"
+          src="images/hong-kong-nightscape.webp"></image-slot>
+        <div class="grad"></div>
+
+        <div class="phone">
+          <div class="pill"></div>
+          <div class="who">Your Concierge<div class="name">Rosewood Hong Kong</div></div>
+          <div class="bubbles">
+            <div class="bubble them">
+              Welcome, Ms. Smith. Is there anything you'd like arranged before you arrive?
+              <span class="meta">Concierge · 09:14</span>
+            </div>
+            <div class="bubble you">
+              A table at DarkSide. And we love jazz.
+              <span class="meta">Sarah · 09:42</span>
+            </div>
+            <div class="bubble them">
+              Reserved for night one. Vintage spirits flight will be ready. — Wei
+              <span class="meta">Concierge · 09:43</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== SLIDE 7 — DURABLE WORKFLOW ====================== -->
+  <section data-label="08 Checkout — the durable workflow begins">
+    <div class="slide workflow">
+      <div>
+        <div class="eyebrow">Act 2 · Checkout and beyond</div>
+        <h2 style="margin-top: 18px;">For most hotels, this is where it ends.<br/>
+          <em>For us, this is where it begins.</em></h2>
+      </div>
+
+      <div class="timeline">
+        <div class="axis"></div>
+        <div class="steps">
+          <div class="step now">
+            <div class="when">Day 0 · Checkout</div>
+            <div class="what">Durable workflow starts</div>
+            <div class="who">Memory extracted · 18 events · 4 inferences rejected</div>
+          </div>
+          <div class="step">
+            <div class="when">Day 14</div>
+            <div class="what">Quiet period</div>
+            <div class="who">No outreach. Workflow waits.</div>
+          </div>
+          <div class="step">
+            <div class="when">Day 90 · Signal</div>
+            <div class="what">Scarfes Bar residency announced</div>
+            <div class="who">Matched · staff brief generated</div>
+          </div>
+          <div class="step">
+            <div class="when">Day 91 · Approved</div>
+            <div class="what">Manager dispatches gesture</div>
+            <div class="who">Discretion: pass with notes</div>
+          </div>
+          <div class="step future">
+            <div class="when">Day 180 → ∞</div>
+            <div class="what">Relationship continues</div>
+            <div class="who">Compounds across stays and properties</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wf-foot">
+        <div class="stat">
+          A relationship that lives for months, responds to signals,<br/>
+          and waits for the right moment.
+        </div>
+        <div class="wf-tag">
+          Powered by Temporal
+          <span class="b">crash-proof · resumable · long-lived</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== SLIDE 8 — 3 MONTHS LATER — EMAIL ====================== -->
+  <section data-label="09 Three months later — Scarfes Bar gesture">
+    <div class="email-slide">
+      <div class="bg">
+        <image-slot id="scarfes-bg" shape="rect"
+          placeholder="Suite living room / luxury interior"
+          src="images/suite-living-room.avif"></image-slot>
+      </div>
+      <div class="veil"></div>
+
+      <div class="inner">
+        <div class="copy">
+          <div class="eyebrow gold">Three months later</div>
+          <h2>A message from<br/>her <em>concierge.</em></h2>
+          <p>By name. Referencing Hong Kong.<br/>
+          A jazz residency she'd love. A three-day itinerary.<br/>
+          A soft offer.</p>
+          <p style="margin-top: 36px; font-style: normal; color: var(--manila); font-family: var(--serif); font-size: 44px;">
+            That's not a campaign.<br/>
+            <em style="color: var(--gold); font-style: italic;">That's a relationship.</em>
+          </p>
+        </div>
+
+        <div class="email">
+          <div class="e-head">
+            <div class="rows">
+              <div class="row"><span class="k">From</span><span class="v">Wei Chen · Rosewood London</span></div>
+              <div class="row"><span class="k">To</span><span class="v">Sarah Smith</span></div>
+              <div class="row"><span class="k">When</span><span class="v">Three months after Hong Kong</span></div>
+            </div>
+            <div class="stamp">Staff approved</div>
+          </div>
+          <div class="e-subj">A late summer in London — and a jazz residency we thought of you for</div>
+          <div class="e-body">
+            <p>Dear Ms. Smith,</p>
+            <p>It was a pleasure to host you at Rosewood Hong Kong this May. Scarfes Bar at our London property has begun a six-week residency with the Soho Jazz Sextet, and the room has the same quiet warmth you mentioned enjoying at DarkSide.</p>
+          </div>
+          <div class="e-itin">
+            <div class="label">A suggested three days</div>
+            <ul>
+              <li><b>Thu</b><span>Arrival, evening at Scarfes — table held at eight.</span></li>
+              <li><b>Fri</b><span>Mayfair galleries, private viewing arranged at Frieze Masters.</span></li>
+              <li><b>Sat</b><span>Walking tour with Holborn, dinner at Holborn Dining Room.</span></li>
+            </ul>
+          </div>
+          <div class="e-foot">
+            <span>Rosewood London</span>
+            <span>Soft offer · suite upgrade held</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== SLIDE 10 — ROLE CARDS / FOR THE FLOOR ====================== -->
+  <section data-label="10 Role cards — for the floor">
+    <div class="rolecards-slide">
+      <div class="rolecards-head">
+        <div class="left">For the floor · three seconds to read</div>
+        <div class="right">From AI reasoning into the way the team already speaks. Nothing to relearn.</div>
+      </div>
+      <div class="rolecards-rule"></div>
+
+      <div class="rolecards-grid">
+        <!-- Concierge -->
+        <div class="role">
+          <div class="role-head">
+            <h3>Concierge</h3>
+            <span class="pill">Plain language</span>
+          </div>
+          <div class="role-row know"><div class="lbl">To know</div><div class="val">Returning guest. Loves live jazz, atmospheric bars. Wei (HK) was her host.</div></div>
+          <div class="role-row do"><div class="lbl">To do</div><div class="val">Confirm Scarfes plans on arrival. Don't over-program.</div></div>
+          <div class="role-row notdo"><div class="lbl">Not to do</div><div class="val">No mention of Hong Kong unless she opens it.</div></div>
+          <div class="role-row hard"><div class="lbl">Hard rule</div><div class="val">Guest-shared sources only.</div></div>
+          <div class="role-row from"><div class="lbl">From</div><div class="val">Concierge exchange, HK stay.</div></div>
+        </div>
+
+        <!-- Host -->
+        <div class="role">
+          <div class="role-head">
+            <h3>Host</h3>
+            <span class="pill">Plain language</span>
+          </div>
+          <div class="role-row know"><div class="lbl">To know</div><div class="val">Quiet observer. Prefers back-corner seating.</div></div>
+          <div class="role-row do"><div class="lbl">To do</div><div class="val">Offer the snug at Mirror Room if she lingers.</div></div>
+          <div class="role-row notdo"><div class="lbl">Not to do</div><div class="val">Do not announce her name across the lobby.</div></div>
+          <div class="role-row hard"><div class="lbl">Hard rule</div><div class="val">Use companion's name only if she does first.</div></div>
+          <div class="role-row from"><div class="lbl">From</div><div class="val">HK stay observation · approved.</div></div>
+        </div>
+
+        <!-- Front Desk -->
+        <div class="role">
+          <div class="role-head">
+            <h3>Front Desk</h3>
+            <span class="pill">Plain language</span>
+          </div>
+          <div class="role-row know"><div class="lbl">To know</div><div class="val">Arriving JFK 18:40. Stafford Suite preset. Second Rosewood stay.</div></div>
+          <div class="role-row do"><div class="lbl">To do</div><div class="val">Quiet check-in. Confirm companion on file.</div></div>
+          <div class="role-row notdo"><div class="lbl">Not to do</div><div class="val">Do not call out the suite upgrade as a gift.</div></div>
+          <div class="role-row hard"><div class="lbl">Hard rule</div><div class="val">No "we saw" — no surveillance language.</div></div>
+          <div class="role-row from"><div class="lbl">From</div><div class="val">Booking + cross-property memory.</div></div>
+        </div>
+
+        <!-- Chef / F&B -->
+        <div class="role">
+          <div class="role-head">
+            <h3>Chef / F&amp;B</h3>
+            <span class="pill">Plain language</span>
+          </div>
+          <div class="role-row know"><div class="lbl">To know</div><div class="val">Negroni — vintage Campari. No onions. Companion vegetarian.</div></div>
+          <div class="role-row do"><div class="lbl">To do</div><div class="val">Pre-mix. Burgundy cart at her table.</div></div>
+          <div class="role-row notdo"><div class="lbl">Not to do</div><div class="val">Do not steer her order.</div></div>
+          <div class="role-row hard"><div class="lbl">Hard rule</div><div class="val">Allergens — none on file. Ask normally.</div></div>
+          <div class="role-row from"><div class="lbl">From</div><div class="val">F&amp;B record, HK + chef brief.</div></div>
+        </div>
+
+        <!-- Manager -->
+        <div class="role">
+          <div class="role-head">
+            <h3>Manager</h3>
+            <span class="pill">Plain language</span>
+          </div>
+          <div class="role-row know"><div class="lbl">To know</div><div class="val">Second stay. Cross-property reuse — B10 Next-Gen Inheritor.</div></div>
+          <div class="role-row do"><div class="lbl">To do</div><div class="val">Sign off briefs. Approve cross-property memory.</div></div>
+          <div class="role-row notdo"><div class="lbl">Not to do</div><div class="val">Do not enrich with inferred identity.</div></div>
+          <div class="role-row hard"><div class="lbl">Hard rule</div><div class="val">If anything feels too familiar, escalate.</div></div>
+          <div class="role-row from"><div class="lbl">From</div><div class="val">Discretion: PASS_WITH_NOTES.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== SLIDE 10 — DIFFERENTIATORS ====================== -->
+  <section data-label="11 Differentiators — what makes this different from a CRM">
+    <div class="diff paper-grain">
+      <div>
+        <div class="eyebrow gold">The Close</div>
+        <h2 style="margin-top: 16px;">What makes this different<br/>from a <em>CRM.</em></h2>
+      </div>
+      <div class="cols">
+        <div class="col">
+          <div class="num">I.</div>
+          <h3>The relationship is <em style="font-style: italic; color: var(--gold-shade);">durable.</em></h3>
+          <p>A guest workflow that outlives the stay by months — crash-proof, resumable, long-lived. Not a campaign drip. A continuing relationship.</p>
+        </div>
+        <div class="col">
+          <div class="num">II.</div>
+          <h3>A <em style="font-style: italic; color: var(--gold-shade);">discretion engine</em> refuses to intrude.</h3>
+          <p>Late-night patterns, behavioral inference, identity assumptions — visibly blocked. The system tells you what it refused, and why.</p>
+        </div>
+        <div class="col">
+          <div class="num">III.</div>
+          <h3>Nothing reaches a guest without <em style="font-style: italic; color: var(--gold-shade);">staff approval.</em></h3>
+          <p>Memory becomes role cards. Role cards become a brief. A manager approves. One click dispatches. The human stays at the centre.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== SLIDE 11 — CLOSE ====================== -->
+  <section data-label="12 Close — A Sense of Being Known">
+    <div class="close">
+      <div class="eyebrow">Rosewood's philosophy is <em style="font-style: italic; color: var(--manila); opacity:.9;">A Sense of Place.</em></div>
+      <h1>
+        We think guests deserve<br/>
+        a <em>Sense of Being Known.</em>
+      </h1>
+      <div class="signoff">Thank you.</div>
+    </div>
+  </section>
+
+</deck-stage>
+
+<!-- Scripts -->
+<script src="deck-stage.js"></script>
+<script src="image-slot.js"></script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+
+<div id="tweaks-root"></div>
+
+<script type="text/babel" data-presets="env,react">
+const { useTweaks, TweaksPanel, TweakSection, TweakRadio, TweakColor, TweakToggle } = window;
+
+const DEFAULTS = /*EDITMODE-BEGIN*/{
+  "palette": "bone",
+  "accent": "#BE9861",
+  "showWordmark": true,
+  "darkHero": true
+}/*EDITMODE-END*/;
+
+function applyPalette(name) {
+  const root = document.documentElement;
+  const palettes = {
+    manila: { manila: "#FBEEE4", paper: "#FAF6F1", ink: "#002238", inkDeep: "#001520" },
+    bone:   { manila: "#F0EAE0", paper: "#F6F1E9", ink: "#1B1F22", inkDeep: "#0F1112" },
+    rose:   { manila: "#F4E2DE", paper: "#FAEEEA", ink: "#2A1418", inkDeep: "#1A0B0E" },
+    night:  { manila: "#E8DFD2", paper: "#1B232A", ink: "#FBEEE4", inkDeep: "#0A1116" },
+  };
+  const p = palettes[name] || palettes.manila;
+  root.style.setProperty("--manila", p.manila);
+  root.style.setProperty("--paper",  p.paper);
+  root.style.setProperty("--ink",    p.ink);
+  root.style.setProperty("--ink-deep", p.inkDeep);
+}
+
+function App() {
+  const [t, setTweak] = useTweaks(DEFAULTS);
+
+  React.useEffect(() => { applyPalette(t.palette); }, [t.palette]);
+  React.useEffect(() => {
+    document.documentElement.style.setProperty("--gold", t.accent);
+    // also derive shade/tint roughly
+  }, [t.accent]);
+  React.useEffect(() => {
+    document.querySelectorAll(".wordmark").forEach(el => {
+      el.style.visibility = t.showWordmark ? "visible" : "hidden";
+    });
+  }, [t.showWordmark]);
+
+  return (
+    <TweaksPanel title="Tweaks">
+      <TweakSection label="Palette">
+        <TweakRadio
+          value={t.palette}
+          onChange={(v) => setTweak("palette", v)}
+          options={[
+            { value: "manila", label: "Manila" },
+            { value: "bone",   label: "Bone" },
+            { value: "rose",   label: "Rose" },
+            { value: "night",  label: "Night" },
+          ]}
+        />
+      </TweakSection>
+      <TweakSection label="Accent">
+        <TweakColor
+          value={t.accent}
+          onChange={(v) => setTweak("accent", v)}
+          options={["#BE9861", "#A58554", "#C78489", "#86AF62", "#5A89B8"]}
+        />
+      </TweakSection>
+      <TweakSection label="Title chrome">
+        <TweakToggle
+          value={t.showWordmark}
+          onChange={(v) => setTweak("showWordmark", v)}
+          label="Show Rosewood wordmark"
+        />
+      </TweakSection>
+    </TweaksPanel>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("tweaks-root")).render(<App />);
+</script>
+
+</body>
+</html>

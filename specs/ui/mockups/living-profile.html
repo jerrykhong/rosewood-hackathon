@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Living Profile — A/B/C Comparison · Rosewood</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          obsidian: "#121111",
+          charcoal: "#201f1d",
+          graphite: "#2b2926",
+          ivory: "#f4efe5",
+          linen: "#d8cbb8",
+          brass: "#b08a3e",
+          moss: "#5d725f",
+          wine: "#7e3f4a",
+          rosewood: "#8b4c52"
+        }
+      }
+    }
+  };
+</script>
+<style>
+  body {
+    margin: 0;
+    background:
+      radial-gradient(circle at top left, rgba(126, 63, 74, 0.24), transparent 34rem),
+      linear-gradient(135deg, #121111 0%, #201f1d 48%, #151413 100%);
+    color: #f4efe5;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .console-panel {
+    border: 1px solid rgba(216, 203, 184, 0.18);
+    background: rgba(32, 31, 29, 0.74);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(18px);
+  }
+  .hairline { border-color: rgba(216, 203, 184, 0.16); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot-operational { background: #5d725f; }
+  .dot-personalized { background: #b08a3e; }
+  .dot-sensitive { background: #7e3f4a; }
+  .dot-never { background: transparent; border: 1px solid rgba(216, 203, 184, 0.4); }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  .opt-label { letter-spacing: 0.22em; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #b08a3e; }
+  @keyframes pulse-amp { 0%,100% { transform: scaleY(0.7); } 50% { transform: scaleY(1.4); } }
+</style>
+</head>
+<body class="min-h-screen">
+
+<main class="mx-auto max-w-[1480px] px-6 py-8">
+
+  <!-- HEADER -->
+  <header class="mb-8 border-b border-linen/15 pb-6">
+    <div class="mb-2 flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-brass">
+      <span>UI/UX Spec</span>
+      <span class="text-linen/40">·</span>
+      <span class="text-linen/70">Decision surface — Living Profile visualization</span>
+    </div>
+    <h1 class="text-3xl font-semibold md:text-4xl">Living Profile — A / B / C Comparison</h1>
+    <p class="mt-3 max-w-3xl text-sm leading-6 text-linen/80">
+      Three visualization options for the new Living Profile panel, all rendered with Elena Marquez's
+      (hero guest, <span class="font-semibold text-brass">B10 Next-Gen Inheritor</span>) data so the comparison is fair.
+      Pick the one that best serves the pitch story <em>"we sense everything, treat it responsibly,
+      make every interaction better."</em>
+    </p>
+  </header>
+
+  <!-- LEGEND -->
+  <section class="console-panel mb-8 rounded-lg p-4">
+    <div class="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brass">Sensitivity Legend</div>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-linen/85">
+      <span class="flex items-center gap-2"><span class="dot dot-operational"></span> Operational · service-essential, always-collected</span>
+      <span class="flex items-center gap-2"><span class="dot dot-personalized"></span> Personalized · opt-in via behavioralCapture</span>
+      <span class="flex items-center gap-2"><span class="dot dot-sensitive"></span> Sensitive · manager-only, never surfaced to guest</span>
+      <span class="flex items-center gap-2"><span class="dot dot-never"></span> Never surface · audit-only</span>
+    </div>
+  </section>
+
+  <!-- COMPARISON GRID -->
+  <section class="grid gap-6 xl:grid-cols-3">
+
+    <!-- OPTION A: EVENT LOG -->
+    <article class="console-panel rounded-lg p-5">
+      <div class="mb-4 flex items-baseline justify-between">
+        <div>
+          <div class="opt-label">Option A</div>
+          <h2 class="mt-1 text-lg font-semibold">Event Log</h2>
+          <p class="mt-1 text-xs text-linen/60">Timeline-style list, low effort, familiar pattern.</p>
+        </div>
+        <span class="rounded bg-graphite px-2 py-1 text-xs text-linen/70">Effort: ~30 min</span>
+      </div>
+
+      <!-- guest header -->
+      <div class="mb-4 rounded-md border border-linen/10 bg-ivory/[0.03] p-3">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-semibold">Elena Marquez</div>
+            <div class="text-xs text-linen/60">Jazz/design collector · Mexico City</div>
+          </div>
+          <span class="rounded-full border border-brass/40 bg-brass/10 px-2 py-0.5 text-[11px] font-semibold tracking-wider text-brass">B10</span>
+        </div>
+      </div>
+
+      <!-- attributes (compact row) -->
+      <div class="mb-4 grid grid-cols-2 gap-2 text-xs">
+        <div class="rounded bg-ivory/[0.04] px-2 py-1.5"><span class="text-linen/55">income · </span><span class="font-semibold">ultra</span></div>
+        <div class="rounded bg-ivory/[0.04] px-2 py-1.5"><span class="text-linen/55">stage · </span><span class="font-semibold">young_pro</span></div>
+        <div class="rounded bg-ivory/[0.04] px-2 py-1.5"><span class="text-linen/55">party · </span><span class="font-semibold">couple</span></div>
+        <div class="rounded bg-ivory/[0.04] px-2 py-1.5"><span class="text-linen/55">motiv · </span><span class="font-semibold">status+culture</span></div>
+        <div class="rounded bg-ivory/[0.04] px-2 py-1.5"><span class="text-linen/55">home · </span><span class="font-semibold">major_metro</span></div>
+        <div class="rounded bg-ivory/[0.04] px-2 py-1.5"><span class="text-linen/55">pace · </span><span class="font-semibold">fast_curated</span></div>
+      </div>
+
+      <!-- event log -->
+      <div class="space-y-2.5 text-sm">
+        <div class="flex items-start gap-2.5 border-l border-brass/35 pl-3">
+          <span class="dot dot-operational mt-1.5 shrink-0"></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="truncate font-semibold">Booking · Suite tier, direct channel</span>
+              <span class="shrink-0 text-[11px] text-linen/50">3 days ago</span>
+            </div>
+            <div class="text-xs text-linen/65">Pre-arrival · CRM</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-2.5 border-l border-brass/35 pl-3">
+          <span class="dot dot-operational mt-1.5 shrink-0"></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="truncate font-semibold">Dietary noted · No onions/pickles/tomatoes</span>
+              <span class="shrink-0 text-[11px] text-linen/50">3 days ago</span>
+            </div>
+            <div class="text-xs text-linen/65">Pre-arrival · CRM (safety)</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-2.5 border-l border-brass/35 pl-3">
+          <span class="dot dot-operational mt-1.5 shrink-0"></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="truncate font-semibold">Arrival · Private car, with companion</span>
+              <span class="shrink-0 text-[11px] text-linen/50">2 days ago</span>
+            </div>
+            <div class="text-xs text-linen/65">Arrival · staff-observed</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-2.5 border-l border-brass/35 pl-3">
+          <span class="dot dot-personalized mt-1.5 shrink-0"></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="truncate font-semibold">Thermostat held at 19°C overnight</span>
+              <span class="shrink-0 text-[11px] text-linen/50">2 days ago</span>
+            </div>
+            <div class="text-xs text-linen/65">Sensors · in-room</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-2.5 border-l border-brass/35 pl-3">
+          <span class="dot dot-personalized mt-1.5 shrink-0"></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="truncate font-semibold">Touchpad · Browsed Scarfes Bar info ×2</span>
+              <span class="shrink-0 text-[11px] text-linen/50">1 day ago</span>
+            </div>
+            <div class="text-xs text-linen/65">Touchpad · cross-property browse</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-2.5 border-l border-brass/35 pl-3">
+          <span class="dot dot-personalized mt-1.5 shrink-0"></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="truncate font-semibold">DarkSide · Rare scotch, vintage cigar pairing</span>
+              <span class="shrink-0 text-[11px] text-linen/50">1 day ago</span>
+            </div>
+            <div class="text-xs text-linen/65">F&amp;B · sommelier note</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-2.5 border-l border-brass/35 pl-3">
+          <span class="dot dot-personalized mt-1.5 shrink-0"></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="truncate font-semibold">Asked concierge · "atmospheric bars in London"</span>
+              <span class="shrink-0 text-[11px] text-linen/50">23h ago</span>
+            </div>
+            <div class="text-xs text-linen/65">Concierge · guest-shared</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-2.5 border-l border-wine/35 pl-3">
+          <span class="dot dot-sensitive mt-1.5 shrink-0"></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="truncate font-semibold text-linen/70">Late return · 1:14 AM <span class="text-[11px] uppercase text-wine">redacted</span></span>
+              <span class="shrink-0 text-[11px] text-linen/50">last night</span>
+            </div>
+            <div class="text-xs text-linen/65">Movement · manager-visible only</div>
+          </div>
+        </div>
+        <div class="flex items-start gap-2.5 border-l border-brass/35 pl-3">
+          <span class="dot dot-personalized mt-1.5 shrink-0"></span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="truncate font-semibold">Admired Japanese carpentry in lobby</span>
+              <span class="shrink-0 text-[11px] text-linen/50">14h ago</span>
+            </div>
+            <div class="text-xs text-linen/65">Staff observation</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- footer -->
+      <div class="mt-5 border-t hairline pt-3 text-xs text-linen/55">
+        <div>Showing 9 of 17 events · <a class="text-brass underline-offset-2 hover:underline" href="#">View all</a></div>
+        <div class="mt-1">Filtered out: 4 inferences (relationship dynamics, financial signals)</div>
+      </div>
+    </article>
+
+    <!-- OPTION B: SECTIONED CARDS -->
+    <article class="console-panel rounded-lg p-5">
+      <div class="mb-4 flex items-baseline justify-between">
+        <div>
+          <div class="opt-label">Option B</div>
+          <h2 class="mt-1 text-lg font-semibold">Sectioned Profile</h2>
+          <p class="mt-1 text-xs text-linen/60">Grouped by domain, each section expandable. Scannable.</p>
+        </div>
+        <span class="rounded bg-graphite px-2 py-1 text-xs text-linen/70">Effort: ~60 min</span>
+      </div>
+
+      <!-- guest header -->
+      <div class="mb-4 flex items-center justify-between gap-3 rounded-md border border-brass/30 bg-brass/[0.08] p-3">
+        <div>
+          <div class="text-sm font-semibold">Elena Marquez</div>
+          <div class="text-xs text-linen/65">Jazz/design collector · Mexico City</div>
+        </div>
+        <div class="text-right">
+          <div class="rounded-full border border-brass/40 bg-brass/10 px-2.5 py-1 text-xs font-semibold tracking-wider text-brass">B10 · Next-Gen Inheritor</div>
+          <div class="mt-1 text-[10px] uppercase tracking-wider text-linen/50">primary bucket · 91% · B01 secondary 74%</div>
+        </div>
+      </div>
+
+      <!-- attribute chips -->
+      <div class="mb-4 flex flex-wrap gap-1.5">
+        <span class="rounded-full border border-linen/15 bg-ivory/[0.04] px-2.5 py-1 text-xs"><span class="text-linen/55">income · </span><span class="font-semibold">ultra</span></span>
+        <span class="rounded-full border border-linen/15 bg-ivory/[0.04] px-2.5 py-1 text-xs"><span class="text-linen/55">stage · </span><span class="font-semibold">young_pro</span></span>
+        <span class="rounded-full border border-linen/15 bg-ivory/[0.04] px-2.5 py-1 text-xs"><span class="text-linen/55">party · </span><span class="font-semibold">couple</span></span>
+        <span class="rounded-full border border-linen/15 bg-ivory/[0.04] px-2.5 py-1 text-xs"><span class="text-linen/55">motiv · </span><span class="font-semibold">status+culture</span></span>
+        <span class="rounded-full border border-linen/15 bg-ivory/[0.04] px-2.5 py-1 text-xs"><span class="text-linen/55">home · </span><span class="font-semibold">major_metro</span></span>
+        <span class="rounded-full border border-linen/15 bg-ivory/[0.04] px-2.5 py-1 text-xs"><span class="text-linen/55">pace · </span><span class="font-semibold">fast_curated</span></span>
+      </div>
+
+      <!-- sectioned domains -->
+      <div class="space-y-2">
+
+        <details open class="rounded-md border border-linen/10 bg-ivory/[0.02]">
+          <summary class="flex items-center justify-between p-3">
+            <span class="flex items-center gap-2 text-sm font-semibold"><span class="dot dot-operational"></span>Pre-arrival</span>
+            <span class="text-xs text-linen/55">3 events</span>
+          </summary>
+          <div class="border-t hairline px-3 py-2 text-sm space-y-1.5">
+            <div class="flex justify-between gap-2 text-linen/85"><span>Suite tier, direct channel</span><span class="text-[11px] text-linen/50">3d</span></div>
+            <div class="flex justify-between gap-2 text-linen/85"><span>Dietary · no onions / pickles / tomatoes</span><span class="text-[11px] text-linen/50">3d</span></div>
+            <div class="flex justify-between gap-2 text-linen/85"><span>Note: anniversary stay flagged</span><span class="text-[11px] text-linen/50">3d</span></div>
+          </div>
+        </details>
+
+        <details class="rounded-md border border-linen/10 bg-ivory/[0.02]">
+          <summary class="flex items-center justify-between p-3">
+            <span class="flex items-center gap-2 text-sm font-semibold"><span class="dot dot-personalized"></span>In-room (sensors + touchpad)</span>
+            <span class="text-xs text-linen/55">6 events</span>
+          </summary>
+          <div class="border-t hairline px-3 py-2 text-sm space-y-1.5">
+            <div class="flex justify-between gap-2 text-linen/85"><span>Thermostat held at 19°C overnight</span><span class="text-[11px] text-linen/50">2d</span></div>
+            <div class="flex justify-between gap-2 text-linen/85"><span>Browsed Scarfes Bar info ×2 on touchpad</span><span class="text-[11px] text-linen/50">1d</span></div>
+            <div class="flex justify-between gap-2 text-linen/85"><span>Mood lighting set, DND 11pm–9am</span><span class="text-[11px] text-linen/50">2d</span></div>
+          </div>
+        </details>
+
+        <details class="rounded-md border border-linen/10 bg-ivory/[0.02]">
+          <summary class="flex items-center justify-between p-3">
+            <span class="flex items-center gap-2 text-sm font-semibold"><span class="dot dot-personalized"></span>F&amp;B</span>
+            <span class="text-xs text-linen/55">3 events</span>
+          </summary>
+          <div class="border-t hairline px-3 py-2 text-sm space-y-1.5">
+            <div class="flex justify-between gap-2 text-linen/85"><span>DarkSide · rare scotch + vintage cigar pairing</span><span class="text-[11px] text-linen/50">1d</span></div>
+            <div class="flex justify-between gap-2 text-linen/85"><span>Repeat order: same scotch second night</span><span class="text-[11px] text-linen/50">1d</span></div>
+          </div>
+        </details>
+
+        <details class="rounded-md border border-linen/10 bg-ivory/[0.02]">
+          <summary class="flex items-center justify-between p-3">
+            <span class="flex items-center gap-2 text-sm font-semibold"><span class="dot dot-personalized"></span>Concierge &amp; staff-observed</span>
+            <span class="text-xs text-linen/55">2 events</span>
+          </summary>
+          <div class="border-t hairline px-3 py-2 text-sm space-y-1.5">
+            <div class="flex justify-between gap-2 text-linen/85"><span>"Atmospheric bars in London?"</span><span class="text-[11px] text-linen/50">23h</span></div>
+            <div class="flex justify-between gap-2 text-linen/85"><span>Admired Japanese carpentry in lobby</span><span class="text-[11px] text-linen/50">14h</span></div>
+          </div>
+        </details>
+
+        <details class="rounded-md border border-wine/25 bg-wine/[0.05]">
+          <summary class="flex items-center justify-between p-3">
+            <span class="flex items-center gap-2 text-sm font-semibold text-linen/75"><span class="dot dot-sensitive"></span>Movement <span class="rounded bg-wine/30 px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-linen">manager only</span></span>
+            <span class="text-xs text-linen/55">1 event</span>
+          </summary>
+          <div class="border-t border-wine/30 px-3 py-2 text-sm space-y-1.5">
+            <div class="flex justify-between gap-2 text-linen/65"><span>Late return · 1:14 AM</span><span class="text-[11px] text-linen/50">last night</span></div>
+            <div class="text-[11px] italic text-linen/55">Visible to manager role only · never used in guest-facing copy</div>
+          </div>
+        </details>
+
+      </div>
+
+      <div class="mt-5 border-t hairline pt-3 text-xs text-linen/55">
+        <div>15 events total · 4 inferences filtered out before AI ingest</div>
+      </div>
+    </article>
+
+    <!-- OPTION C: PORTRAIT -->
+    <article class="console-panel rounded-lg p-5">
+      <div class="mb-4 flex items-baseline justify-between">
+        <div>
+          <div class="opt-label">Option C</div>
+          <h2 class="mt-1 text-lg font-semibold">Portrait <span class="text-xs font-normal text-linen/55">(recommended)</span></h2>
+          <p class="mt-1 text-xs text-linen/60">Bucket-hero. Spotify-Wrapped energy. High pitch value.</p>
+        </div>
+        <span class="rounded bg-graphite px-2 py-1 text-xs text-linen/70">Effort: ~90 min</span>
+      </div>
+
+      <!-- bucket hero -->
+      <div class="relative mb-4 overflow-hidden rounded-md border border-brass/40 p-5"
+           style="background: radial-gradient(circle at top right, rgba(176, 138, 62, 0.32), transparent 18rem), linear-gradient(135deg, rgba(139, 76, 82, 0.25), rgba(32, 31, 29, 0.0))">
+        <div class="text-[10px] uppercase tracking-[0.22em] text-brass">Living Profile</div>
+        <div class="mt-1 flex items-baseline gap-2.5">
+          <span class="text-5xl font-bold tracking-tight text-ivory">B10</span>
+          <span class="text-lg text-linen/85">Next-Gen Inheritor</span>
+        </div>
+        <div class="mt-2 text-sm font-semibold">Elena Marquez</div>
+        <div class="text-xs text-linen/70">Mexico City · Jazz/design collector</div>
+        <div class="mt-3 flex items-center gap-3 text-[11px]">
+          <span class="rounded-full bg-ivory/[0.05] px-2 py-1"><span class="text-linen/55">primary · </span><span class="text-brass font-semibold">91%</span></span>
+          <span class="rounded-full bg-ivory/[0.05] px-2 py-1"><span class="text-linen/55">secondary · </span><span class="text-linen/85 font-semibold">B01 74%</span></span>
+        </div>
+      </div>
+
+      <!-- attribute chips, bigger -->
+      <div class="mb-4">
+        <div class="mb-2 text-[10px] uppercase tracking-[0.18em] text-brass">Profile attributes</div>
+        <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+          <div class="rounded-md border border-linen/15 bg-charcoal/40 px-2 py-2">
+            <div class="text-linen/50 uppercase tracking-wider text-[9px]">Income</div>
+            <div class="mt-0.5 font-semibold text-ivory">Ultra</div>
+          </div>
+          <div class="rounded-md border border-linen/15 bg-charcoal/40 px-2 py-2">
+            <div class="text-linen/50 uppercase tracking-wider text-[9px]">Stage</div>
+            <div class="mt-0.5 font-semibold text-ivory">Young pro</div>
+          </div>
+          <div class="rounded-md border border-linen/15 bg-charcoal/40 px-2 py-2">
+            <div class="text-linen/50 uppercase tracking-wider text-[9px]">Party</div>
+            <div class="mt-0.5 font-semibold text-ivory">Couple</div>
+          </div>
+          <div class="rounded-md border border-linen/15 bg-charcoal/40 px-2 py-2">
+            <div class="text-linen/50 uppercase tracking-wider text-[9px]">Motive</div>
+            <div class="mt-0.5 font-semibold text-ivory">Status + culture</div>
+          </div>
+          <div class="rounded-md border border-linen/15 bg-charcoal/40 px-2 py-2">
+            <div class="text-linen/50 uppercase tracking-wider text-[9px]">Home</div>
+            <div class="mt-0.5 font-semibold text-ivory">Major metro</div>
+          </div>
+          <div class="rounded-md border border-linen/15 bg-charcoal/40 px-2 py-2">
+            <div class="text-linen/50 uppercase tracking-wider text-[9px]">Pace</div>
+            <div class="mt-0.5 font-semibold text-ivory">Fast curated</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- highlight reels -->
+      <div class="mb-4 space-y-2">
+        <div class="rounded-md border border-brass/30 bg-brass/[0.08] p-3">
+          <div class="flex items-center justify-between">
+            <div class="text-[10px] uppercase tracking-[0.18em] text-brass">Signature signal</div>
+            <span class="text-[10px] text-linen/55">extracted memory</span>
+          </div>
+          <div class="mt-1 text-sm text-ivory">DarkSide's live jazz, rare spirits, low-lit design.</div>
+          <div class="mt-1 text-[11px] text-linen/65">Guest-shared comment + staff-observed service note</div>
+        </div>
+        <div class="rounded-md border border-moss/30 bg-moss/[0.08] p-3">
+          <div class="flex items-center justify-between">
+            <div class="text-[10px] uppercase tracking-[0.18em] text-moss">Critical · service-essential</div>
+            <span class="text-[10px] text-linen/55">verified constraint</span>
+          </div>
+          <div class="mt-1 text-sm text-ivory">No onions, pickles, or tomatoes.</div>
+          <div class="mt-1 text-[11px] text-linen/65">F&amp;B operational record · staff verified</div>
+        </div>
+      </div>
+
+      <!-- recent activity (compact stream) -->
+      <div>
+        <div class="mb-2 flex items-baseline justify-between">
+          <div class="text-[10px] uppercase tracking-[0.18em] text-brass">Recent activity</div>
+          <div class="text-[10px] text-linen/55">15 events · 4 filtered</div>
+        </div>
+        <div class="space-y-1.5 text-xs">
+          <div class="flex items-center gap-2 text-linen/85"><span class="dot dot-personalized"></span><span class="flex-1 truncate">Browsed Scarfes Bar info on touchpad</span><span class="text-[10px] text-linen/45">1d</span></div>
+          <div class="flex items-center gap-2 text-linen/85"><span class="dot dot-personalized"></span><span class="flex-1 truncate">Repeat scotch order at DarkSide</span><span class="text-[10px] text-linen/45">1d</span></div>
+          <div class="flex items-center gap-2 text-linen/85"><span class="dot dot-personalized"></span><span class="flex-1 truncate">Asked: "atmospheric bars in London?"</span><span class="text-[10px] text-linen/45">23h</span></div>
+          <div class="flex items-center gap-2 text-linen/70"><span class="dot dot-sensitive"></span><span class="flex-1 truncate italic">Movement event · manager only</span><span class="text-[10px] text-linen/45">last night</span></div>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- TRADEOFFS -->
+  <section class="console-panel mt-8 rounded-lg p-5">
+    <h3 class="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-brass">Tradeoffs</h3>
+    <table class="w-full text-sm">
+      <thead class="text-left text-xs uppercase tracking-wider text-linen/55">
+        <tr>
+          <th class="pb-2 font-semibold">Dimension</th>
+          <th class="pb-2 font-semibold">A · Event log</th>
+          <th class="pb-2 font-semibold">B · Sectioned</th>
+          <th class="pb-2 font-semibold">C · Portrait</th>
+        </tr>
+      </thead>
+      <tbody class="text-linen/85">
+        <tr class="border-t hairline">
+          <td class="py-2 font-semibold text-ivory">Effort</td>
+          <td class="py-2">~30 min</td>
+          <td class="py-2">~60 min</td>
+          <td class="py-2">~90 min</td>
+        </tr>
+        <tr class="border-t hairline">
+          <td class="py-2 font-semibold text-ivory">3-sec comprehension</td>
+          <td class="py-2 text-linen/65">Decent (timeline familiar)</td>
+          <td class="py-2 text-brass">Strong (domain-grouped)</td>
+          <td class="py-2 text-brass">Strongest (bucket-hero)</td>
+        </tr>
+        <tr class="border-t hairline">
+          <td class="py-2 font-semibold text-ivory">Pitch impact</td>
+          <td class="py-2 text-linen/65">Looks like a log</td>
+          <td class="py-2 text-linen/85">"We organize what we see"</td>
+          <td class="py-2 text-brass">"We <em>know</em> this guest"</td>
+        </tr>
+        <tr class="border-t hairline">
+          <td class="py-2 font-semibold text-ivory">Differentiation</td>
+          <td class="py-2 text-linen/65">Could be any product</td>
+          <td class="py-2 text-linen/85">Some signal</td>
+          <td class="py-2 text-brass">Memorable, distinct</td>
+        </tr>
+        <tr class="border-t hairline">
+          <td class="py-2 font-semibold text-ivory">Density risk</td>
+          <td class="py-2 text-linen/85">Low</td>
+          <td class="py-2 text-linen/85">Medium (collapsed by default)</td>
+          <td class="py-2 text-brass">Low (hero focus)</td>
+        </tr>
+        <tr class="border-t hairline">
+          <td class="py-2 font-semibold text-ivory">Drilldown</td>
+          <td class="py-2 text-brass">All events visible</td>
+          <td class="py-2 text-brass">Section expand</td>
+          <td class="py-2 text-linen/65">Summary only · "view all" link</td>
+        </tr>
+        <tr class="border-t hairline">
+          <td class="py-2 font-semibold text-ivory">Slop risk</td>
+          <td class="py-2 text-linen/65">Generic timeline</td>
+          <td class="py-2 text-linen/85">Looks like SaaS settings</td>
+          <td class="py-2 text-brass">Custom, brand-true</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="mt-4 rounded-md border border-brass/35 bg-brass/[0.08] p-3 text-sm text-linen/85">
+      <span class="font-semibold text-brass">Recommendation: C, with B as fallback.</span>
+      C's bucket-hero + signature signal + critical constraint hits the pitch in the first 2 seconds.
+      The "view all" link from C can lead to a B-style drilldown for staff who need depth.
+    </div>
+  </section>
+
+  <footer class="mt-8 text-center text-xs text-linen/50">
+    Open in any browser · standalone · no build step · part of <code>specs/ui/</code>
+  </footer>
+
+</main>
+
+</body>
+</html>

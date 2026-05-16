@@ -47,7 +47,7 @@ export default function DemoPage() {
               </p>
               <a
                 className="mt-4 inline-flex min-h-10 items-center rounded-md bg-brass px-4 py-2 text-sm font-semibold text-obsidian"
-                href="/rosewood-living-profile/"
+                href="/rosewood-living-profile/index.html"
                 target="_blank"
               >
                 Open Rosewood Living Profile
